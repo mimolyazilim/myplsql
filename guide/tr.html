@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYPLSQL Kullanım Kılavuzu</title>
+<meta name="description" content="MYPLSQL kullanım kılavuzu: Oracle'a bağlanma, SQL Penceresi, Program Penceresi, Nesne Tarayıcısı, adım adım PL/SQL debugger, tablo düzenleyici, tercihler ve klavye kısayolları.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="alternate" hreflang="en" href="en.html">
+</head>
+<body class="guide">
+
+<div class="cover">
+  <div class="band">
+    <div class="logo">MY</div>
+    <h1>MYPLSQL<br>Kullanım Kılavuzu</h1>
+    <div class="sub">Mac için Oracle SQL &amp; PL/SQL IDE</div>
+    <div class="what">Oracle’a bağlanma · SQL Penceresi · Program Penceresi · Nesne Tarayıcısı · Adım adım PL/SQL Debugger · Tablo düzenleyici · Tercihler · Klavye kısayolları</div>
+  </div>
+  <div class="bottom">
+    <div><b>Mimol Yazılım</b><br>mimolyazilim.github.io/myplsql</div>
+    <div style="text-align:right">MYPLSQL 1.1 için<br>Aralık 2026</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="web-only">
+    <a class="brand" href="../"><div class="logo">MY</div><div><div class="name">MYPLSQL</div><div class="sub">Mac için Oracle SQL &amp; PL/SQL IDE</div></div></a>
+    <nav><a href="../">Ana sayfa &amp; Destek</a><a class="on" href="tr.html">Kullanım Kılavuzu</a><a href="../privacy.html">Gizlilik Politikası</a>
+      <span class="lang"><a href="en.html" hreflang="en">English</a></span></nav>
+  </header>
+
+  <main>
+    <section class="card hero web-only">
+      <h1>MYPLSQL Kullanım Kılavuzu</h1>
+      <p class="lead">MYPLSQL ile Oracle SQL ve PL/SQL çalışmak için gereken her şey — ilk oturum açmadan bir paketi debugger ile satır satır izlemeye kadar.</p>
+      <div class="meta">MYPLSQL 1.1 için · Aralık 2026</div>
+      <a class="btn" href="MYPLSQL-Kullanim-Kilavuzu.pdf">PDF olarak indir</a>
+      <a class="btn ghost" href="en.html">English guide</a>
+    </section>
+
+    <nav class="card toc" id="toc">
+      <h2>İçindekiler</h2>
+      <ol>
+        <li><a href="#start"><span class="n">1</span>Başlarken</a><span class="pg"></span><span class="subs">Gereksinimler · Ücretsiz deneme ve Lifetime · Mac’te F tuşları</span></li>
+        <li><a href="#logon"><span class="n">2</span>Veritabanına bağlanma</a><span class="pg"></span><span class="subs">Oturum açma · tnsnames.ora · Birden çok bağlantı · Transaction’lar</span></li>
+        <li><a href="#window"><span class="n">3</span>Ana pencere</a><span class="pg"></span><span class="subs">Araç çubuğu · Nesne Tarayıcısı · Pencereler · Durum çubuğu</span></li>
+        <li><a href="#sql"><span class="n">4</span>SQL Penceresi</a><span class="pg"></span><span class="subs">SQL çalıştırma · Değişkenler · Sonuç tablosu · Veri düzenleme · Explain plan · Geçmiş</span></li>
+        <li><a href="#editor"><span class="n">5</span>Kod yazma</a><span class="pg"></span><span class="subs">Kod Asistanı · Kodda gezinme · Biçimlendirici</span></li>
+        <li><a href="#objects"><span class="n">6</span>Veritabanı nesneleriyle çalışma</a><span class="pg"></span><span class="subs">Nesne menüleri · Describe · Nesne bulma · Geçersiz nesneleri derleme</span></li>
+        <li><a href="#program"><span class="n">7</span>Program Penceresi</a><span class="pg"></span><span class="subs">Spec &amp; Body · Derleme · Hatalar · Dosyalar</span></li>
+        <li><a href="#debugger"><span class="n">8</span>Test Penceresi ve PL/SQL Debugger</a><span class="pg"></span><span class="subs">Hazırlık · Yedi adım · Komutlar · Sorun giderme</span></li>
+        <li><a href="#tables"><span class="n">9</span>Tablo düzenleyici</a><span class="pg"></span></li>
+        <li><a href="#command"><span class="n">10</span>Komut Penceresi</a><span class="pg"></span></li>
+        <li><a href="#prefs"><span class="n">11</span>Tercihler</a><span class="pg"></span></li>
+        <li><a href="#keys"><span class="n">12</span>Klavye kısayolları</a><span class="pg"></span></li>
+        <li><a href="#help"><span class="n">13</span>Sorun giderme ve destek</a><span class="pg"></span></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="chapter" id="start">
+      <h2><span class="n">1</span>Başlarken</h2>
+      <p>MYPLSQL, Mac’te Oracle Database geliştiricileri için bir masaüstü IDE’dir. Şema nesnelerine göz atar, SQL yazıp çalıştırır, paket, prosedür, fonksiyon, trigger, tip ve view’ları düzenleyip derler, tablo verisini düzenler ve PL/SQL kodunu debugger ile satır satır izlersiniz — Oracle geliştiricilerinin alışkın olduğu fonksiyon tuşlarıyla: <kbd>F8</kbd> çalıştır, <kbd>F9</kbd> debug, <kbd>F10</kbd> commit.</p>
+
+      <h3>Gerekenler</h3>
+      <ul>
+        <li>Apple silicon veya Intel işlemcili bir Mac, macOS 12 Monterey ya da sonrası.</li>
+        <li><b>Oracle Database 12.1 veya sonrasına</b> (12c, 18c, 19c, 21c, 23ai) ağ erişimi. MYPLSQL ağ üzerinden doğrudan bağlanır — <b>Oracle Client kurmanız gerekmez</b>.</li>
+        <li>Bir Oracle kullanıcı hesabı. Debugger için iki ek yetki gerekir (<a href="#debugger">bölüm 8</a>).</li>
+      </ul>
+
+      <h3>Kurulum</h3>
+      <p>MYPLSQL’i <a href="https://apps.apple.com/app/id6838522664">Mac App Store</a>’dan kurun ve Launchpad’den ya da Uygulamalar klasöründen başlatın. MYPLSQL, Oturum Açma penceresiyle açılır (<a href="#logon">bölüm 2</a>).</p>
+
+      <h3>Ücretsiz deneme ve MYPLSQL Lifetime</h3>
+      <ul>
+        <li><b>Ücretsiz deneme</b> 30 gün sürer ve tüm özellikleri içerir. <span class="path">MYPLSQL → MYPLSQL Satın Al / Lisans…</span> menüsünden başlatın; App Store bunu Apple Hesabınızla onaylamanızı ister (ücret alınmaz).</li>
+        <li>Durum çubuğu kalan deneme gününü gösterir. Deneme bitince yalnızca <b>veritabanlarına oturum açma</b> kilitlenir; dosyalarınız ve ayarlarınız korunur.</li>
+        <li><b>MYPLSQL Lifetime</b> tek seferlik bir satın almadır — abonelik ve otomatik ödeme yoktur.</li>
+        <li>Başka bir Mac’te ya da yeniden kurduktan sonra, aynı Apple Hesabıyla <span class="path">MYPLSQL → Satın Alımları Geri Yükle</span>’yi seçin.</li>
+      </ul>
+
+      <h3>Bu kılavuzdaki gösterimler</h3>
+      <p>Tuşlar Mac simgeleriyle yazılmıştır: <kbd>⌘</kbd> Command, <kbd>⌥</kbd> Option, <kbd>⇧</kbd> Shift, <kbd>⌃</kbd> Control, <kbd>↩</kbd> Return, <kbd>Esc</kbd> Escape. <span class="path">Oturum → Oturum Aç…</span>, <b>Oturum</b> menüsünü açıp <b>Oturum Aç…</b> öğesini seçmek demektir. Ekran görüntüleri Türkçe arayüzdendir; arayüz dili <span class="path">Tercihler → Genel → Dil</span> ile değiştirilir (10 dil).</p>
+
+      <h3>Mac’te F tuşları</h3>
+      <p>Çoğu Mac’te <kbd>F1</kbd>…<kbd>F12</kbd> parlaklık, ses ve medya tuşudur: <kbd>F8</kbd> Oynat/Duraklat, <kbd>F10</kbd> Sessiz’dir. MYPLSQL’de fonksiyon tuşu olarak kullanmak için</p>
+      <ul>
+        <li><kbd>F8</kbd>, <kbd>F9</kbd>, <kbd>F10</kbd>… tuşlarına <kbd>fn</kbd> (🌐) ile birlikte basın, ya da</li>
+        <li><span class="path">Sistem Ayarları → Klavye → Klavye Kısayolları… → İşlev Tuşları → “F1, F2 vb. tuşları standart işlev tuşları olarak kullan”</span> seçeneğini açın.</li>
+      </ul>
+      <p>MYPLSQL bu ayarı algılar ve <span class="path">Araçlar → Tuş Yapılandırması…</span> penceresinde <b>Klavye Ayarlarını Aç</b> düğmesiyle bir ipucu gösterir. Tüm kısayollar orada değiştirilebilir (<a href="#keys">bölüm 12</a>).</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 2 -->
+    <section class="chapter" id="logon">
+      <h2><span class="n">2</span>Veritabanına bağlanma</h2>
+      <figure class="dlg"><img src="img/tr/01-logon.jpg" alt="Oracle Oturum Açma penceresi"><figcaption><b>Şekil 2.1</b> Oturum Açma penceresi; sağda son bağlantılar.</figcaption></figure>
+      <ol class="steps">
+        <li><span class="path">Oturum → Oturum Aç…</span> (<kbd>⇧⌘L</kbd>) menüsünü ya da araç çubuğundaki <b>Oturum aç</b> düğmesini kullanın. Pencere MYPLSQL açılırken de gelir.</li>
+        <li>Oracle hesabınızın <b>Kullanıcı adı</b> ve <b>Parola</b>sını girin.</li>
+        <li><b>Veritabanı</b> alanına ya EZConnect biçiminde <code>sunucu:port/servis_adı</code> — örneğin <code>dbserver.example.com:1521/ORCLPDB1</code> — ya da <code>tnsnames.ora</code> dosyanızdaki bir TNS alias’ı yazın.</li>
+        <li><b>Bağlanma yetkisi</b>: günlük iş için <i>Normal</i>, yönetim bağlantıları için <i>SYSDBA</i> veya <i>SYSOPER</i>.</li>
+        <li>İsterseniz bağlantıya bir <b>Renk</b> verin, ör. <i>Kırmızı (canlı)</i>. Renk, pencere sekmelerini ve bağlantı rozetini işaretler; hangi veritabanında çalıştığınızı her an görürsünüz.</li>
+        <li>Parolanın macOS Anahtar Zinciri’nde şifreli saklanması için <b>Parolayı kaydet</b> işaretli kalsın; <b>Bağlan</b>’a tıklayın.</li>
+      </ol>
+      <p><b>Son bağlantılar</b> sağda listelenir: tıklayınca form dolar, çift tıklayınca hemen bağlanır, <b>×</b> listeden siler. 🔑 parolası kayıtlı bağlantıları gösterir.</p>
+
+      <h3>tnsnames.ora kullanmak</h3>
+      <p><span class="path">Tercihler → Bağlantı → TNS_ADMIN klasörü → Gözat…</span> ile <code>tnsnames.ora</code> dosyasının bulunduğu klasörü seçin. Formun altındaki satır klasörü ve alias sayısını gösterir; Veritabanı alanı siz yazarken alias’ları önerir. (macOS, App Store sürümünün yalnızca bu şekilde seçtiğiniz klasörleri okumasına izin verir.)</p>
+
+      <h3>Bağlantı kurulamazsa</h3>
+      <table class="t wrap1">
+        <thead><tr><th>Mesaj</th><th>Ne yapmalı</th></tr></thead>
+        <tr><td><i>sunucu:port</i> adresindeki Oracle listener yanıt vermiyor</td><td>Ağ bağlantıyı kabul etti ama yanıt gelmedi — genellikle VPN bağlı değildir ya da bir güvenlik duvarı Oracle trafiğini engelliyordur. MYPLSQL 30 saniye sonra vazgeçer.</td></tr>
+        <tr><td>Bu Mac’ten <i>sunucu</i> adresine ulaşılamıyor (no route to host)</td><td>VPN’i kontrol edin. Diğer programlar sunucuya ulaşabiliyorsa <span class="path">Sistem Ayarları → Gizlilik ve Güvenlik → Yerel Ağ</span> bölümünde MYPLSQL’e izin verin.</td></tr>
+        <tr><td>ORA-01017 invalid username/password</td><td>Kullanıcı adını, parolayı (büyük/küçük harf duyarlıdır) ve veritabanını kontrol edin.</td></tr>
+        <tr><td>ORA-12514 listener does not currently know of service</td><td>EZConnect’te eğik çizgiden sonra SID değil <b>servis adı</b> yazılır. DBA’nıza sorun ya da TNS alias’ını kullanın.</td></tr>
+        <tr><td>Bu veritabanı Oracle 11g (veya daha eski)</td><td>App Store sürümü Oracle Database 12.1 ve sonrasına bağlanır.</td></tr>
+      </table>
+
+      <h3>Aynı anda birden çok bağlantı</h3>
+      <p>İkinci bir bağlantı için — başka bir şemaya ya da başka bir veritabanına — yeniden oturum açın. Her pencere bir bağlantıya aittir. Araç çubuğunun sağ ucundaki <b>bağlantı rozeti</b> etkin pencerenin bağlantısını gösterir; tıklayarak</p>
+      <ul>
+        <li>pencereyi açık olan başka bir bağlantıya geçirebilir,</li>
+        <li><b>Yeni bir bağlantıda oturum aç…</b> ile yeni bir bağlantı açabilir,</li>
+        <li><b>Oturum bilgisi…</b>ni (kullanıcı, şema, veritabanı, sunucu sürümü, sürücü ve oturum modu) görebilir ya da bağlantının <b>oturumunu kapatabilirsiniz</b>.</li>
+      </ul>
+      <p>Birden çok bağlantı açıkken Nesne Tarayıcısı’nda da bir bağlantı seçici belirir.</p>
+      <figure><img src="img/tr/11-connections.jpg" alt="İki bağlantı ve pencerenin bağlantı menüsü"><figcaption><b>Şekil 2.2</b> İki bağlantı: kırmızı canlı bağlantıdaki pencere ve rozet menüsü.</figcaption></figure>
+
+      <h3>Oturumlar ve transaction’lar</h3>
+      <p>MYPLSQL varsayılan olarak <b>çoklu oturum</b> modunda çalışır: her pencerenin kendi Oracle oturumu vardır. Bir penceredeki uzun sorgu diğerlerini bekletmez ve her pencerenin kendi transaction’ı (işlemi) olur. <span class="path">Tercihler → Oturum modu</span> ile tek, ortak bir oturuma geçilebilir.</p>
+      <p>Değişiklikler kendiliğinden commit edilmez. Bir pencerede bekleyen işlem varken <b>Commit</b> (<kbd>F10</kbd>) ve <b>Rollback</b> (<kbd>⇧F10</kbd>) düğmeleri vurgulanır, durum çubuğunda “Bekleyen işlem var” yazar. Böyle bir pencereyi kapattığınızda, oturumu kapattığınızda ya da çıkarken MYPLSQL commit mi rollback mi yapılacağını sorar.</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 3 -->
+    <section class="chapter" id="window">
+      <h2><span class="n">3</span>Ana pencere</h2>
+      <figure><img src="img/tr/02-sql-window.jpg" alt="MYPLSQL ana pencere"><figcaption><b>Şekil 3.1</b> Araç çubuğu, Nesne Tarayıcısı (solda), sonuç tablosuyla bir SQL Penceresi ve durum çubuğu.</figcaption></figure>
+
+      <h3>Araç çubuğu</h3>
+      <table class="t">
+        <thead><tr><th>Düğme</th><th>İşlev</th><th>Tuş</th></tr></thead>
+        <tr><td>Yeni ▾</td><td>Yeni SQL Penceresi, Komut Penceresi, Test Penceresi, Tablo… ya da paket, prosedür, fonksiyon, trigger, tip veya view için Program Penceresi</td><td><kbd>⌘N</kbd> (SQL)</td></tr>
+        <tr><td>Aç / Kaydet</td><td>Dosya açar; etkin pencereyi dosyaya kaydeder</td><td><kbd>⌘O</kbd> / <kbd>⌘S</kbd></td></tr>
+        <tr><td>Çalıştır</td><td>SQL Penceresini çalıştırır (Program Penceresinde derler)</td><td><kbd>F8</kbd></td></tr>
+        <tr><td>Geçerli ifadeyi çalıştır</td><td>Yalnızca imlecin bulunduğu ifadeyi çalıştırır</td><td><kbd>⌘↩</kbd></td></tr>
+        <tr><td>Durdur</td><td>Çalışan ifadeyi iptal eder (Break)</td><td><kbd>⇧Esc</kbd></td></tr>
+        <tr><td>Commit / Rollback</td><td>Pencerenin transaction’ını bitirir (bekleyen işlem varken vurgulanır)</td><td><kbd>F10</kbd> / <kbd>⇧F10</kbd></td></tr>
+        <tr><td>Explain plan</td><td>İmleçteki ifadenin çalışma planı</td><td><kbd>F5</kbd></td></tr>
+        <tr><td>PL/SQL Biçimlendirici</td><td>Kodu biçimlendirir</td><td><kbd>⇧⌘B</kbd></td></tr>
+        <tr><td>Veritabanı nesnelerini bul</td><td>Veritabanındaki kaynak kodda arar</td><td><kbd>⇧⌘F</kbd></td></tr>
+        <tr><td>Geçersiz nesneleri derle</td><td>Geçersiz nesneleri listeler ve yeniden derler</td><td></td></tr>
+        <tr><td>İfadeyi geri çağır</td><td>SQL geçmişi</td><td><kbd>⌘E</kbd></td></tr>
+        <tr><td>Oturum aç</td><td>(Yeni) bağlantı açar</td><td><kbd>⇧⌘L</kbd></td></tr>
+      </table>
+      <p>Debugger çalışırken düğmeleri (Devam Et, İçine adımla, Üzerinden adımla, Dışına adımla, Durdur) ve <b>Debug ediliyor</b> etiketi araç çubuğunun ortasında belirir.</p>
+
+      <h3>Nesne Tarayıcısı</h3>
+      <ul>
+        <li>Üstteki liste kimin nesnelerini göreceğinizi seçer: <b>Nesnelerim</b>, <b>Tüm nesneler</b> ya da belirli bir kullanıcı. ↻ düğmesi ağacı yeniler.</li>
+        <li><b>Bul (ad içerir)…</b> tüm klasörleri ada göre süzer.</li>
+        <li>Klasörler: Son nesneler, Fonksiyonlar, Prosedürler, Paketler, Paket body’leri, Tipler, Tip body’leri, Trigger’lar, Java kaynakları, Tablolar, View’lar, Materialized view’lar, Sequence’ler, Synonym’ler, İndeksler, Database link’ler ve Kullanıcılar. Bir tabloyu açınca kolonları (<code>*</code> = NOT NULL), bir paketi açınca alt programları görünür.</li>
+        <li><b>Çift tıklama</b> varsayılan işlemi yapar: paket spec ve body’siyle açılır, tablo veya materialized view sorgulanır, sequence ya da synonym’in DDL’i gösterilir.</li>
+        <li><b>Sağ tık</b> nesnenin tüm işlemlerini gösterir (<a href="#objects">bölüm 6</a>).</li>
+        <li><span class="path">Araçlar → Nesne Tarayıcısı</span> (<kbd>⌥⌘B</kbd>) tarayıcıyı gizler/gösterir; kenarını sürükleyerek genişliği ayarlanır.</li>
+      </ul>
+
+      <h3>Pencereler</h3>
+      <p>Her sekme bir penceredir: SQL, Program, Test, Komut, Tablo, Describe, Nesneleri Bul ya da Geçersiz Nesneleri Derle. Yeni SQL Penceresi için <b>+</b>’ya tıklayın ya da sekme çubuğunun boş yerine çift tıklayın. <kbd>⌃Tab</kbd> / <kbd>⌃⇧Tab</kbd> pencereler arasında geçer, <kbd>⌘W</kbd> pencereyi kapatır. Başlıktan sonraki <b>*</b> kaydedilmemiş değişiklik olduğunu gösterir.</p>
+
+      <h3>Durum çubuğu</h3>
+      <p>Soldan sağa: etkin pencerenin bağlantısı, transaction durumu, son mesaj (ör. “18 satır 0,012 saniye içinde seçildi”) ve imleç konumu. Ücretsiz deneme süresince kalan gün sayısı da görünür.</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 4 -->
+    <section class="chapter" id="sql">
+      <h2><span class="n">4</span>SQL Penceresi</h2>
+      <p>SQL Penceresi SQL ifadeleri, script’ler ve anonim PL/SQL blokları yazıp çalıştırdığınız yerdir. <kbd>⌘N</kbd>, sekme çubuğundaki <b>+</b> ya da <span class="path">Dosya → Yeni → SQL Penceresi</span> ile açılır.</p>
+
+      <h3>İfade çalıştırma</h3>
+      <ul>
+        <li><kbd>F8</kbd> (<b>Çalıştır</b>) metnin tamamını — bir şey seçtiyseniz yalnızca seçimi — çalıştırır.</li>
+        <li><kbd>⌘↩</kbd> yalnızca imlecin altındaki ifadeyi çalıştırır.</li>
+        <li>İfadeleri <code>;</code> ile ayırın. PL/SQL blokları ve <code>create … package / procedure / trigger</code> ifadeleri ayrı bir satırdaki <code>/</code> ile biter.</li>
+        <li>Her sorgu kendi sonuç sekmesini alır. <b>Çıktı</b> sekmesi <code>DBMS_OUTPUT</code>’u (kendiliğinden açıktır), <b>Mesajlar</b> her ifadenin sonucunu gösterir. Bir hataya tıklayınca ilgili ifadeye gidilir; hatanın yeri editörde altı çizili gösterilir.</li>
+        <li>Script ilk hatada durur (<span class="path">Tercihler → Hata olunca dur</span>). <kbd>⇧Esc</kbd> (<b>Durdur</b>) uzun süren bir ifadeyi iptal eder.</li>
+        <li>Script’lerde SQL*Plus komutları: <code>exec</code>, <code>prompt</code>, <code>desc</code>, <code>set define on|off</code>, <code>define</code> / <code>undefine</code>.</li>
+      </ul>
+
+      <h3>İkame ve bind değişkenleri</h3>
+      <p><code>&amp;ad</code> bir <b>ikame değişkenidir</b>: MYPLSQL değerini sorar ve çalıştırmadan önce metni ifadeye yerleştirir. <code>&amp;&amp;ad</code> değeri oturumun geri kalanında hatırlar. İkameyi <code>set define off</code> ile ya da Tercihler’den kapatabilirsiniz.</p>
+      <p><code>:ad</code> bir <b>bind değişkenidir</b>: MYPLSQL değerini sorar ve Oracle’a bind olarak gönderir (boş = null). Son girilen değerler bir dahaki sefere önerilir.</p>
+
+      <h3>Sonuç tablosu</h3>
+      <ul>
+        <li>Satırlar sayfa sayfa getirilir (<span class="path">Tercihler → Sayfa başına kayıt</span>, varsayılan 100). Aşağı kaydırınca sonraki sayfa gelir; <b>Tüm Satırları Getir</b> kalanını getirir.</li>
+        <li>Sıralamak için kolon başlığına tıklayın, genişlik için kenarını sürükleyin. Hücreleri fareyle ya da <kbd>⇧</kbd>+ok tuşlarıyla seçip <kbd>⌘C</kbd> ile kopyalayın.</li>
+        <li>Sağ tık menüsünde <b>Başlıkla Kopyala</b>, <b>IN listesi olarak kopyala</b>, <b>INSERT ifadeleri olarak kopyala</b>, <b>Hücre Değerini Görüntüle…</b> (uzun metinler için), <b>Tek Kayıt Görünümü</b> ve <b>Dışa Aktar</b> (CSV, Excel için CSV (; ile ayrılmış), TSV, SQL INSERT ifadeleri, JSON, HTML) bulunur.</li>
+      </ul>
+      <figure><img src="img/tr/07-grid-menu.jpg" alt="Sonuç tablosunun sağ tık menüsü"><figcaption><b>Şekil 4.1</b> Sonuç tablosunda sağ tık: kopyalama, tek kayıt görünümü ve dışa aktarma.</figcaption></figure>
+
+      <h3>Tablo verisini düzenleme</h3>
+      <ol class="steps">
+        <li>Bir tablo ya da view’da sağ tık → <b>Veriyi düzenle</b>. MYPLSQL <code>select t.*, t.rowid from … t</code> çalıştırır ve tabloyu kilidi açık getirir. (<code>rowid</code> seçen başka bir sorguda tablonun araç çubuğundaki kilit düğmesine tıklayın.)</li>
+        <li>Değiştirmek için hücreye çift tıklayın — ya da doğrudan yazmaya başlayın. Değişen satırlar işaretlenir, değişen hücreler vurgulanır. <b>+</b> kayıt ekler, <b>−</b> seçili kayıtları siler, <b>Null Yap</b> değeri boşaltır.</li>
+        <li><b>Gönder</b>’e (✓) tıklayarak değişiklikleri veritabanına gönderin (ROWID ile INSERT / UPDATE / DELETE). <b>Değişiklikleri Yok Say</b> onları unutur.</li>
+        <li>Değişikliği <b>Commit</b> (<kbd>F10</kbd>) ile kalıcı yapın — ya da <b>Rollback</b> (<kbd>⇧F10</kbd>) ile geri alın.</li>
+      </ol>
+      <figure><img src="img/tr/06-edit-data.jpg" alt="Değişmiş hücrelerle veri düzenleme"><figcaption><b>Şekil 4.2</b> Düzenleme modu: gönderilmeyi bekleyen iki değişik hücre.</figcaption></figure>
+
+      <h3>Explain plan</h3>
+      <p>İmleci bir ifadenin içine koyup <kbd>F5</kbd>’e basın. <b>Explain Plan</b> sekmesi Oracle’ın kullanacağı çalışma planını (<code>DBMS_XPLAN</code> çıktısı, predicate’lerle birlikte) gösterir.</p>
+      <figure><img src="img/tr/05-explain.jpg" alt="Explain plan sekmesi"><figcaption><b>Şekil 4.3</b> Bir join’in explain plan’ı.</figcaption></figure>
+
+      <h3>SQL geçmişi</h3>
+      <p>Çalıştırdığınız her ifade bu Mac’te geçmişe yazılır. <kbd>⌘E</kbd> (<b>İfadeyi geri çağır</b>) geçmişi açar: süzün, bir ifade seçin ve <b>Ekle</b> (etkin pencereye) ya da <b>Yeni pencere</b>’ye tıklayın. <b>Geçmişi temizle</b> listeyi boşaltır.</p>
+      <figure class="dlg"><img src="img/tr/14-history.jpg" alt="SQL geçmişi"><figcaption><b>Şekil 4.4</b> SQL geçmişi.</figcaption></figure>
+
+      <h3>Dosyalar</h3>
+      <p><kbd>⌘S</kbd> SQL Penceresini <code>.sql</code> dosyası olarak kaydeder, <kbd>⌘O</kbd> dosya açar. <code>create or replace package …</code> gibi ifadeler içeren dosyalar Program Penceresinde açılır.</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 5 -->
+    <section class="chapter" id="editor">
+      <h2><span class="n">5</span>Kod yazma</h2>
+      <p>Tüm kod pencereleri PL/SQL söz dizimi renklendirmeli aynı editörü kullanır; aşağıdakiler SQL, Program, Test ve Komut pencerelerinde aynı şekilde çalışır.</p>
+
+      <h3>Kod Asistanı</h3>
+      <ul>
+        <li>Bir paket adı ve nokta yazın — <code>order_api.</code> — prosedür ve fonksiyonları parametreleri ve dönüş tipleriyle listelenir.</li>
+        <li>Bir tablo alias’ı ve noktadan sonra — <code>c.</code> — tablonun kolonları, diğer yerlerde nesne adları gelir.</li>
+        <li><kbd>⌃Space</kbd> listeyi her an açar; bir alt programdan sonra <code>(</code> yazınca parametreleri gösterilir.</li>
+        <li><span class="path">Tercihler → Kod asistanı: tanımlayıcı harf biçimi</span> adların küçük harf, BÜYÜK harf ya da saklandığı gibi eklenmesini belirler.</li>
+      </ul>
+      <figure><img src="img/tr/04-code-assistant.jpg" alt="Paket metotlarıyla kod asistanı"><figcaption><b>Şekil 5.1</b> Kod Asistanı bir paketin alt programlarını imzalarıyla listeler.</figcaption></figure>
+
+      <h3>Kodda gezinme</h3>
+      <ul>
+        <li>Bir nesne adına <kbd>⌘</kbd>-tıklayınca açılır: paket spec ve body’siyle (tıkladığınız alt programda, ör. <code>order_api.add_line</code>), view tanımıyla, tablo verisiyle. Paket içinde ⌘-tık özel (private) alt programlara da atlar.</li>
+        <li>Bir nesne adının üzerine gelince ne olduğu görünür (<span class="path">Tercihler → Üzerine gelindiğinde nesne bilgisini göster</span>).</li>
+        <li><kbd>⌘G</kbd> bir satıra, <kbd>⇧⌘O</kbd> penceredeki bir prosedür ya da fonksiyona gider.</li>
+        <li>Yer imleri: <kbd>⌃K</kbd> ardından bir rakam <kbd>0</kbd>…<kbd>9</kbd> yer imi koyar (veya kaldırır); <kbd>⌃Q</kbd> ve rakam o yer imine gider.</li>
+        <li><kbd>F1</kbd> imleçteki sözcüğü Oracle belgelerinde arar.</li>
+      </ul>
+
+      <h3>Düzenleme komutları</h3>
+      <table class="t keys">
+        <thead><tr><th>Komut</th><th>Tuş</th></tr></thead>
+        <tr><td>Satırları yoruma al / yorumu kaldır</td><td><kbd>⌘/</kbd></td></tr>
+        <tr><td>Seçimi büyük / küçük harfe çevir</td><td><kbd>⇧⌘U</kbd> / <kbd>⌥⌘U</kbd></td></tr>
+        <tr><td>Seçimin girintisini artır / azalt</td><td><kbd>Tab</kbd> / <kbd>⇧Tab</kbd></td></tr>
+        <tr><td>Bul, değiştir, sonrakini / öncekini bul</td><td><kbd>⌘F</kbd>, <kbd>⌥⌘F</kbd>, <kbd>F3</kbd> / <kbd>⇧F3</kbd></td></tr>
+        <tr><td>Editör fontunu büyüt / küçült</td><td><kbd>⌘=</kbd> / <kbd>⌘-</kbd></td></tr>
+        <tr><td>Geri al / yinele</td><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td></tr>
+      </table>
+
+      <h3>PL/SQL Biçimlendirici</h3>
+      <p><kbd>⇧⌘B</kbd>, araç çubuğundaki sihirli değnek ya da sağ tık menüsündeki <b>PL/SQL Biçimlendirici</b> seçimi — bir şey seçili değilse metnin tamamını — biçimlendirir. Bir güvenlik kontrolü yalnızca boşlukların ve harf büyüklüğünün değişmesini sağlar: biçimlenmiş kod başka bir şekilde farklı olacaksa hiçbir şey değiştirilmez. <kbd>⌘Z</kbd> ile geri alınır. Anahtar sözcük harf biçimi ve azami satır uzunluğu <a href="#prefs">Tercihler</a>’den ayarlanır.</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 6 -->
+    <section class="chapter" id="objects">
+      <h2><span class="n">6</span>Veritabanı nesneleriyle çalışma</h2>
+      <p>Nesne Tarayıcısı’ndaki bir nesneye — ya da editörde herhangi bir yerdeki adına — sağ tıklayınca o nesne türünün işlemleri gelir. Synonym’ler gösterdikleri nesneye kadar izlenir.</p>
+      <figure><img src="img/tr/03-object-menu.jpg" alt="Bir paketin sağ tık menüsü"><figcaption><b>Şekil 6.1</b> Bir paketin menüsü. <b>Spec &amp; Body Düzenle</b> iki parçayı bir Program Penceresinde açar.</figcaption></figure>
+      <table class="t wrap1">
+        <thead><tr><th>Nesne</th><th>İşlemler</th></tr></thead>
+        <tr><td>Tablo</td><td>Veriyi sorgula, Veriyi düzenle, Satırları say, Düzenle (tablo tanımı), Görüntüle (DDL), Describe</td></tr>
+        <tr><td>View</td><td>Veriyi sorgula, Veriyi düzenle, Görüntüle, Düzenle, Describe, Derle</td></tr>
+        <tr><td>Paket, tip</td><td>Spec &amp; Body Görüntüle, <b>Spec &amp; Body Düzenle</b>, Spec Düzenle, Body Düzenle, Test Et: <i>alt program</i>, Describe, Spec Derle, Body Derle, Debug Bilgisi Ekle</td></tr>
+        <tr><td>Prosedür, fonksiyon</td><td>Görüntüle, Düzenle, Test Et, Describe, Derle, Debug Bilgisi Ekle</td></tr>
+        <tr><td>Trigger</td><td>Görüntüle, Düzenle, Derle, Etkinleştir, Devre Dışı Bırak</td></tr>
+        <tr><td>Materialized view</td><td>Veriyi sorgula, Görüntüle (DDL), Describe, Yenile (complete), Derle</td></tr>
+        <tr><td>Sequence</td><td>Görüntüle (DDL), Describe, Nextval sorgula</td></tr>
+        <tr><td>Database link</td><td>Görüntüle (DDL), Describe, Test Et (select from dual)</td></tr>
+        <tr><td>Synonym, indeks</td><td>Görüntüle (DDL)</td></tr>
+        <tr><td>Kullanıcı</td><td><i>kullanıcı</i> nesnelerine göz at</td></tr>
+        <tr><td>Her nesne</td><td>Adı Kopyala, Tam Adı Kopyala, Nesne Tarayıcısında Göster</td></tr>
+      </table>
+      <p>Editörde <code>order_api.add_line</code> üzerine sağ tıklarsanız <b>Spec &amp; Body Düzenle → add_line</b> paketi o alt programda açar, <b>Test Et: add_line</b> onun için bir test script’i oluşturur.</p>
+
+      <h3>Describe</h3>
+      <p><b>Describe</b> (imleçteki ad için <kbd>⇧F4</kbd>) bir tablo ya da view’ın kolonlarını tür, null olabilirlik, varsayılan değer ve yorumlarıyla, bir alt programın ise parametrelerini gösterir.</p>
+      <figure><img src="img/tr/17-describe.jpg" alt="Bir tablonun Describe penceresi"><figcaption><b>Şekil 6.2</b> ORDERS tablosunun Describe’ı.</figcaption></figure>
+
+      <h3>Veritabanı nesnelerini bulma</h3>
+      <p><span class="path">Araçlar → Veritabanı Nesnelerini Bul…</span> (<kbd>⇧⌘F</kbd>) paket, prosedür, fonksiyon, trigger ve tiplerin kaynak kodunda arar — örneğin bir prosedürün çağrıldığı her yer. Seçenekler: büyük/küçük harf duyarlı, yalnızca nesne adları, sahip ve nesne türleri. Sonuçlar nesneye göre gruplanır; bir satıra tıklayınca nesne tam o satırda açılır.</p>
+      <figure><img src="img/tr/13-find-objects.jpg" alt="Veritabanı nesnelerini bul"><figcaption><b>Şekil 6.3</b> <code>set_status</code>’un çağrıldığı her yer.</figcaption></figure>
+
+      <h3>Geçersiz nesneleri derleme</h3>
+      <p><span class="path">Araçlar → Geçersiz Nesneleri Derle…</span> bir şemanın geçersiz (INVALID) nesnelerini listeler. <b>Tümünü derle</b> hepsini yeniden derler ve her biri için sonucu gösterir; bir nesneye çift tıklayınca açılır.</p>
+      <figure><img src="img/tr/18-compile-invalid.jpg" alt="Geçersiz nesneleri derle"><figcaption><b>Şekil 6.4</b> Yeniden derlenmeyi bekleyen geçersiz bir prosedür.</figcaption></figure>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 7 -->
+    <section class="chapter" id="program">
+      <h2><span class="n">7</span>Program Penceresi</h2>
+      <p>Program Penceresi veritabanında saklanan PL/SQL’i düzenler: paket ve tipler (spec ve body), prosedür, fonksiyon, trigger, view ve Java kaynakları. <b>Spec &amp; Body Düzenle</b>, <b>Düzenle</b>, Nesne Tarayıcısı’nda çift tık ya da editörde <kbd>⌘</kbd>-tık ile açılır. <span class="path">Dosya → Yeni → Program Penceresi: Paket</span> (ya da Prosedür, Fonksiyon…) bir ad sorar ve bir şablonla başlar.</p>
+      <ul>
+        <li><b>Araç çubuğu</b>: Derle, Yenile (kaynağı veritabanından yeniden yükler), <b>Düzenlenebilir / Salt okunur</b> anahtarı, kod ağacını aç/kapat ve nesnenin <b>VALID</b> ya da <b>INVALID</b> durumu.</li>
+        <li><b>Kod ağacı</b> (solda): kaynaktaki prosedür ve fonksiyonlar; <i>Filtrele…</i> alanına yazın, birine tıklayınca oraya gidilir.</li>
+        <li><b>Spec / Body</b> sekmeleri bir paketin ya da tipin iki parçası arasında geçiş yapar.</li>
+      </ul>
+
+      <h3>Derleme</h3>
+      <p><kbd>F8</kbd>’e (ya da <b>Derle</b>’ye) basın. MYPLSQL penceredeki parçaları derler ve derleme hatalarını editörün altında listeler. Bir hataya tıklayınca o satıra gidilir; satırlar editörde de işaretlenir. Derleme başarılı olunca durum <b>VALID</b> olur.</p>
+      <figure><img src="img/tr/08-compile-error.jpg" alt="Derleme hatalı program penceresi"><figcaption><b>Şekil 7.1</b> <code>commit</code>’ten sonra unutulan noktalı virgül: hatalar 11. satırı gösteriyor.</figcaption></figure>
+      <div class="call tip"><b>İpucu</b>Görüntüle kaynağı salt okunur açar. Düzenlemek için pencere araç çubuğundaki <b>Salt okunur</b> düğmesine tıklayın. Bir view için <b>Düzenle</b>, tablo ve kolon yorumlarıyla birlikte <code>create or replace force view … as</code> üretir; <kbd>F8</kbd> view’ı yeniden oluşturur.</div>
+
+      <h3>Dosyalar</h3>
+      <p><kbd>⌘S</kbd> kaynağı dosyaya kaydeder (<code>.pck</code>, <code>.prc</code>, <code>.fnc</code>, <code>.trg</code>, <code>.typ</code>, <code>.vw</code>); <kbd>⌘O</kbd> bu dosyaları yeniden derlemeye hazır bir Program Penceresinde açar.</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 8 -->
+    <section class="chapter" id="debugger">
+      <h2><span class="n">8</span>Test Penceresi ve PL/SQL Debugger</h2>
+      <p>Debugger PL/SQL kodunu satır satır çalıştırır: breakpoint’lerde durur, çağrılan alt programların içine girer, parametre ve değişkenlerin değerlerine bakarsınız. Kod bir <b>Test Penceresinden</b> — değişken tablosu olan anonim bir PL/SQL bloğundan — başlatılır. MYPLSQL, Oracle’ın kendi debug arayüzünü (<code>DBMS_DEBUG</code>) kullanır; kod, MYPLSQL’in yönettiği ayrı bir Oracle oturumunda çalışır.</p>
+
+      <h3>Başlamadan önce (bir kez)</h3>
+      <p><b>1. Yetkiler.</b> Oracle kullanıcınızın şu yetkilere ihtiyacı vardır (DBA’nızdan isteyin):</p>
+<pre class="code">grant debug connect session to kullanici_adi;
+grant debug any procedure to kullanici_adi;
+-- ya da nesne bazında:  grant debug on sahip.paket_adi to kullanici_adi;</pre>
+      <p><b>2. Debug bilgisi.</b> Adım adım izlemek istediğiniz kod debug bilgisiyle derlenmiş olmalıdır. Paket ya da prosedürde sağ tık → <b>Debug Bilgisi Ekle</b>, ya da <span class="path">Debug → Debug Bilgisi Ekle (compile debug)</span>. <span class="path">Tercihler → Debug bilgisiyle derle</span> açıksa MYPLSQL’den yapılan her derleme debug bilgisi içerir. Debug bilgisi eksik olduğu için bir breakpoint konamazsa MYPLSQL nesneyi sizin için debug ile derlemeyi önerir.</p>
+      <div class="call warn"><b>Geliştirme ya da test veritabanı kullanın</b>Debugger duraklatılmışken paket, debug edilen oturum tarafından kullanılıyordur; ortak bir veritabanında onu derlemek isteyen başka biri beklemek zorunda kalır. İşiniz bitince debugger’ı durdurun (<kbd>⇧F9</kbd>).</div>
+
+      <h3>Adım 1 — Breakpoint koyun</h3>
+      <p>Paketi <b>Spec &amp; Body Düzenle</b> ile açın ve <b>Body</b> sekmesine geçin. Bir satır numarasının solundaki boşluğa tıklayın: kırmızı nokta breakpoint’i gösterir. <kbd>⌃B</kbd> imlecin bulunduğu satırda breakpoint koyar ya da kaldırır. Breakpoint’ler MYPLSQL yeniden başlatıldıktan sonra da hatırlanır; <span class="path">Debug → Tüm Breakpoint’leri Temizle</span> hepsini kaldırır.</p>
+
+      <h3>Adım 2 — Test script’i oluşturun</h3>
+      <p>Nesne Tarayıcısı’nda paketi açın, alt programa sağ tıklayın ve <b>Test Et: <i>ad</i></b>’ı seçin. (Herhangi bir editörde <code>order_api.order_total</code> gibi bir çağrıya sağ tıklayınca da aynı öğe gelir.)</p>
+      <figure><img src="img/tr/09a-breakpoint.jpg" alt="Breakpoint ve Test Et menüsü"><figcaption><b>Şekil 8.1</b> 52. satırda bir breakpoint (kırmızı nokta) ve Nesne Tarayıcısı’nda <code>ORDER_TOTAL</code>’ın sağ tık menüsü.</figcaption></figure>
+      <p>MYPLSQL, alt programı çağıran bir bloğu içeren bir Test Penceresi açar. Her parametre — ve bir fonksiyonun dönüş değeri — <code>:order_id_</code> ve <code>:result</code> gibi bir bind değişkeni olur. Kendi bloğunuzu <span class="path">Dosya → Yeni → Test Penceresi</span> ile de yazabilirsiniz; <b>Değişkenleri tara</b> içindeki her <code>:ad</code> için bir satır ekler.</p>
+
+      <h3>Adım 3 — Giriş değerlerini girin</h3>
+      <p><b>Değişkenler</b> sekmesinde her giriş parametresi için bir <b>Değer</b> girin (boş = null). <b>Tür</b> kolonu değerin nasıl gönderileceğini belirler; <b>+ Değişken</b> satır ekler.</p>
+      <figure><img src="img/tr/09b-test-window.jpg" alt="Değişkenleriyle Test Penceresi"><figcaption><b>Şekil 8.2</b> Oluşturulan test script’i; <code>order_id_</code> = 1137 giriş değeri, <code>result</code> dönüş değerini alacak.</figcaption></figure>
+
+      <h3>Adım 4 — Debugger’ı başlatın</h3>
+      <p><kbd>F9</kbd>’a basın (Test Penceresi araç çubuğunda <b>Debugger’ı başlat</b> ya da <span class="path">Debug → Debugger’ı Başlat</span>). MYPLSQL bloğu ayrı bir oturumda başlatır ve <b>ilk satırında</b> durur. Araç çubuğunda debugger düğmeleri ve <b>Debug ediliyor</b> etiketi belirir.</p>
+
+      <h3>Adım 5 — Kodda adım adım ilerleyin</h3>
+      <table class="t keys">
+        <thead><tr><th>Komut</th><th>Ne yapar</th><th>Tuş</th></tr></thead>
+        <tr><td>Devam Et</td><td>Sonraki breakpoint’e (ya da sona) kadar çalışır</td><td><kbd>⌃R</kbd></td></tr>
+        <tr><td>İçine Adımla</td><td>Bir satır çalıştırır; çağrılan prosedür ya da fonksiyonun <i>içine</i> girer</td><td><kbd>⌃N</kbd></td></tr>
+        <tr><td>Üzerinden Adımla</td><td>Bir satır çalıştırır; çağrıların içinde durmadan geçer</td><td><kbd>⌃O</kbd></td></tr>
+        <tr><td>Dışına Adımla</td><td>Bulunulan alt programı bitirir ve onu çağıranda durur</td><td><kbd>⌃T</kbd></td></tr>
+        <tr><td>Exception’a Kadar Çalıştır</td><td>Bir exception oluşana kadar çalışır</td><td><kbd>⌃J</kbd></td></tr>
+        <tr><td>Debugger’ı Durdur</td><td>Çalışmayı iptal eder</td><td><kbd>⇧F9</kbd></td></tr>
+        <tr><td>Breakpoint Aç/Kapat</td><td>İmleç satırında breakpoint koyar / kaldırır; debug sırasında da çalışır</td><td><kbd>⌃B</kbd></td></tr>
+      </table>
+      <p>Sıradaki çalışacak satır sarıyla vurgulanır ve kenar boşluğunda bir ok görünür. Çalışma başka bir pakete girince MYPLSQL o paketi doğru satırda kendiliğinden açar.</p>
+      <figure><img src="img/tr/09-debugger.jpg" alt="Breakpoint’te duran debugger"><figcaption><b>Şekil 8.3</b> <kbd>⌃R</kbd> sonrası <code>order_api.order_total</code> içindeki breakpoint’te (52. satır) durulmuş.</figcaption></figure>
+
+      <h3>Adım 6 — Değerlere bakın</h3>
+      <p>Debugger duraklatılmışken Test Penceresi sekmesine geçin:</p>
+      <ul>
+        <li><b>Yereller</b> — bulunulan noktadaki parametreler ve yerel değişkenler. 👁 düğmesi bir değişkeni izlemelere ekler.</li>
+        <li><b>İzlemeler</b> — takip etmek istediğiniz ifadeler, ör. <code>total_ - discount_</code> ya da bir kayıt alanı <code>rec_.name</code>. Alana yazıp <kbd>↩</kbd>’a basın; × kaldırır. İzlemeler bir sonraki oturum için saklanır.</li>
+        <li><b>Çağrı Yığını</b> — bulunulan satıra götüren çağrı zinciri. Bir satırına tıklayınca kaynağı gösterilir.</li>
+        <li>Editörde bir değişkenin üzerine gelince değeri görünür.</li>
+      </ul>
+      <figure><img src="img/tr/09c-debug-locals.jpg" alt="Duraklatılmışken Yereller sekmesi"><figcaption><b>Şekil 8.4</b> Duraklatılmışken Yereller: <code>order_id_</code> = 1137, <code>discount_</code> = 0.</figcaption></figure>
+
+      <h3>Adım 7 — Bitirin</h3>
+      <p>Blok bitene kadar <kbd>⌃R</kbd>’ye basın (ya da iptal için <kbd>⇧F9</kbd>). <b>Değişkenler</b> sekmesi çıkış değerlerini — örneğimizde <code>result</code> — değişenleri vurgulayarak gösterir; <b>DBMS Output</b> sekmesinde çalışmanın çıktısı görünür. Kodun veride yaptığı değişiklikler Test Penceresinin transaction’ındadır: <b>Commit</b> (<kbd>F10</kbd>) ya da <b>Rollback</b> (<kbd>⇧F10</kbd>) yapın.</p>
+      <div class="call tip"><b>Debugger olmadan çalıştırmak</b><kbd>F8</kbd> (Test Penceresi araç çubuğunda <b>Çalıştır</b>) test script’ini normal şekilde çalıştırır — bir prosedürü farklı değerlerle çağırmak için kullanışlıdır.</div>
+
+      <h3>Debugger sorunları</h3>
+      <table class="t wrap1">
+        <thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+        <tr><td>“Debug için DEBUG CONNECT SESSION yetkisi … gerekir”</td><td>Yukarıdaki yetkileri isteyin.</td></tr>
+        <tr><td>Debugger breakpoint’imde durmuyor</td><td>Nesneyi debug bilgisiyle derleyin (Debug Bilgisi Ekle). Breakpoint’i bir ifadenin bulunduğu satıra koyun (yorum, <code>begin</code> ya da tanımlama satırına değil) ve kodun gerçekten o satırdan geçtiğinden emin olun.</td></tr>
+        <tr><td>İçine Adımla bir alt programın içine girmiyor</td><td>O alt programda debug bilgisi yoktur ya da DEBUG yetkiniz olmayan başka bir sahibe aittir — tek adımda çalıştırılır.</td></tr>
+        <tr><td>“Zaten bir debug oturumu çalışıyor”</td><td>Aynı anda tek debug oturumu olabilir: mevcut oturumu <kbd>⇧F9</kbd> ile durdurun.</td></tr>
+        <tr><td>Bir değişkenin değeri görünmüyor</td><td>Debugger skaler değerleri (sayı, metin, tarih, boolean) gösterir. Bir kaydın tamamı yerine alanını izleyin (<code>rec_.alan</code>).</td></tr>
+        <tr><td>Debug sırasında MYPLSQL kapandı</td><td>Debug edilen oturum en fazla 15 dakika bekler, sonra debugger olmadan devam eder ve paketi serbest bırakır.</td></tr>
+      </table>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 9 -->
+    <section class="chapter" id="tables">
+      <h2><span class="n">9</span>Tablo düzenleyici</h2>
+      <p>Bir tabloyu değiştirmek için sağ tık → <b>Düzenle (tablo tanımı)</b>; yeni tablo için Tablolar klasöründe sağ tık → <b>Yeni tablo…</b> (ya da <span class="path">Dosya → Yeni → Tablo…</span>).</p>
+      <figure><img src="img/tr/10-table-editor.jpg" alt="Tablo düzenleyici"><figcaption><b>Şekil 9.1</b> Tablo düzenleyicinin Kolonlar sayfası.</figcaption></figure>
+      <ul>
+        <li><b>Genel</b>: ad, tablespace (yeni tablolarda) ve yorum.</li>
+        <li><b>Kolonlar</b>: ad, tür, null olabilirlik, varsayılan değer ve yorum. <b>+ Kolon ekle</b> kolon ekler, × kaldırır. Varsayılan değer bir SQL ifadesidir, ör. <code>sysdate</code> ya da <code>'N'</code>. Bir kolonu yeniden adlandırmak <code>ALTER TABLE … RENAME COLUMN</code> üretir.</li>
+        <li><b>Anahtarlar</b> (primary, unique ve foreign key), <b>Check Kısıtları</b>, <b>İndeksler</b> ve <b>Yetkiler</b> (grant’ler).</li>
+        <li><b>SQL’i Görüntüle</b> (ve <b>SQL</b> sayfası) tam olarak hangi <code>CREATE</code> / <code>ALTER</code> / <code>COMMENT</code> / <code>GRANT</code> ifadelerinin çalışacağını gösterir. <b>Uygula</b> (<kbd>F8</kbd>) onları çalıştırır. Kolon silmek gibi geri dönüşü olmayan değişiklikler önce onay ister.</li>
+      </ul>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="command">
+      <h2><span class="n">10</span>Komut Penceresi</h2>
+      <p>Komut Penceresi (<span class="path">Dosya → Yeni → Komut Penceresi</span>) SQL*Plus gibi çalışır: <code>SQL&gt;</code> isteminde yazarsınız, sonuçlar metin olarak gelir.</p>
+      <figure><img src="img/tr/12-command-window.jpg" alt="Komut penceresi"><figcaption><b>Şekil 10.1</b> Komut Penceresinde <code>desc</code> ve bir sorgu.</figcaption></figure>
+      <ul>
+        <li>İfadeleri <code>;</code> ile — PL/SQL için ayrı satırdaki <code>/</code> ile — bitirin. <kbd>↩</kbd> tamamlanmış ifadeyi çalıştırır; <kbd>⇧↩</kbd> yeni satıra geçer.</li>
+        <li><kbd>↑</kbd> / <kbd>↓</kbd> önceki komutları geri getirir.</li>
+        <li>Komutlar: <code>desc</code>, <code>exec</code>, <code>prompt</code>, <code>set define on|off</code>, <code>define</code>, <code>clear</code>.</li>
+      </ul>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="prefs">
+      <h2><span class="n">11</span>Tercihler</h2>
+      <p><span class="path">MYPLSQL → Tercihler…</span> (<kbd>⌘,</kbd>) menüsünü açın.</p>
+      <figure class="dlg"><img src="img/tr/15-preferences.jpg" alt="Tercihler penceresi"><figcaption><b>Şekil 11.1</b> Tercihler (liste aşağıda devam eder).</figcaption></figure>
+      <table class="t wrap1">
+        <thead><tr><th>Ayar</th><th>Anlamı</th></tr></thead>
+        <tr><td>Dil</td><td>Arayüz dili; <i>Otomatik</i> macOS’in dilini izler. Yeniden başlatınca uygulanır.</td></tr>
+        <tr><td>TNS_ADMIN klasörü</td><td><code>tnsnames.ora</code> dosyasının bulunduğu klasör.</td></tr>
+        <tr><td>Parolaları kaydet</td><td>Parolaları (macOS Anahtar Zinciri ile şifreli) kaydetmeyi önerir.</td></tr>
+        <tr><td>Oturum modu</td><td>Çoklu oturum (her pencerenin kendi oturumu) ya da tek oturum. Yeni oturum açmalarda geçerlidir.</td></tr>
+        <tr><td>Sayfa başına kayıt</td><td>Sonuç tablolarında bir seferde getirilen satır sayısı.</td></tr>
+        <tr><td>Tarih / zaman damgası biçimi</td><td>Tarihleri göstermek için Oracle biçimi, ör. <code>DD.MM.YYYY HH24:MI:SS</code> (oturum açarken uygulanır).</td></tr>
+        <tr><td>İkame değişkenleri (&amp;)</td><td><code>&amp;ad</code> değerlerini sorar.</td></tr>
+        <tr><td>Hata olunca dur</td><td>Script’i ilk hatada durdurur.</td></tr>
+        <tr><td>Debug bilgisiyle derle</td><td>Debugger ile kodda adım adım ilerlemek için gerekir.</td></tr>
+        <tr><td>Biçimlendirici: anahtar sözcük harf biçimi, azami satır uzunluğu</td><td>PL/SQL Biçimlendiricinin kodu nasıl biçimlendireceği.</td></tr>
+        <tr><td>Editör: font boyutu, font, sekme genişliği, sözcük kaydırma, satır numaraları</td><td>Editörün görünümü.</td></tr>
+        <tr><td>Kod asistanı: tanımlayıcı harf biçimi</td><td>küçük harf, BÜYÜK harf ya da saklandığı gibi.</td></tr>
+        <tr><td>Üzerine gelindiğinde nesne bilgisini göster</td><td>Editörde nesne ayrıntılarını gösteren ipucu.</td></tr>
+        <tr><td>Tema</td><td>Açık (klasik) ya da Koyu.</td></tr>
+        <tr><td>Kısayollar</td><td>Tuş Yapılandırması’nı açar.</td></tr>
+      </table>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="keys">
+      <h2><span class="n">12</span>Klavye kısayolları</h2>
+      <p><span class="path">Araçlar → Tuş Yapılandırması…</span> her kısayolu değiştirmenizi sağlar: bir işlevin tuşuna tıklayıp yeni kombinasyona basın. <kbd>Esc</kbd> tuşu kaldırır; başka bir işlevin kullandığı kombinasyon o işlevden alınır. <b>Tümünü varsayılana sıfırla</b> aşağıdaki listeye döner. Menüler ve ipuçları her zaman sizin tuşlarınızı gösterir; <span class="path">Yardım → Klavye Kısayolları</span> hepsini listeler.</p>
+      <figure class="dlg"><img src="img/tr/16-key-config.jpg" alt="Tuş yapılandırması"><figcaption><b>Şekil 12.1</b> Tuş Yapılandırması.</figcaption></figure>
+      <table class="t keys">
+        <thead><tr><th>İşlev</th><th>Tuş</th><th>İşlev</th><th>Tuş</th></tr></thead>
+        <tr><td>Yeni SQL Penceresi</td><td><kbd>⌘N</kbd></td><td>Çalıştır / derle</td><td><kbd>F8</kbd></td></tr>
+        <tr><td>Aç / Kaydet</td><td><kbd>⌘O</kbd> / <kbd>⌘S</kbd></td><td>Geçerli ifadeyi çalıştır</td><td><kbd>⌘↩</kbd></td></tr>
+        <tr><td>Farklı Kaydet</td><td><kbd>⇧⌘S</kbd></td><td>Durdur (Break)</td><td><kbd>⇧Esc</kbd></td></tr>
+        <tr><td>Pencereyi / tümünü kapat</td><td><kbd>⌘W</kbd> / <kbd>⇧⌘W</kbd></td><td>Commit / Rollback</td><td><kbd>F10</kbd> / <kbd>⇧F10</kbd></td></tr>
+        <tr><td>Oturum aç</td><td><kbd>⇧⌘L</kbd></td><td>Explain plan</td><td><kbd>F5</kbd></td></tr>
+        <tr><td>İfadeyi geri çağır</td><td><kbd>⌘E</kbd></td><td>İmleçteki nesneyi Describe et</td><td><kbd>⇧F4</kbd></td></tr>
+        <tr><td>Bul / Değiştir</td><td><kbd>⌘F</kbd> / <kbd>⌥⌘F</kbd></td><td>Veritabanı nesnelerini bul</td><td><kbd>⇧⌘F</kbd></td></tr>
+        <tr><td>Sonrakini / öncekini bul</td><td><kbd>F3</kbd> / <kbd>⇧F3</kbd></td><td>Nesne Tarayıcısı aç/kapat</td><td><kbd>⌥⌘B</kbd></td></tr>
+        <tr><td>Satıra git</td><td><kbd>⌘G</kbd></td><td>Tercihler</td><td><kbd>⌘,</kbd></td></tr>
+        <tr><td>Prosedüre / fonksiyona git</td><td><kbd>⇧⌘O</kbd></td><td>Debugger’ı başlat</td><td><kbd>F9</kbd></td></tr>
+        <tr><td>Kod Asistanı</td><td><kbd>⌃Space</kbd></td><td>Devam Et</td><td><kbd>⌃R</kbd></td></tr>
+        <tr><td>PL/SQL Biçimlendirici</td><td><kbd>⇧⌘B</kbd></td><td>İçine / üzerinden / dışına adımla</td><td><kbd>⌃N</kbd> / <kbd>⌃O</kbd> / <kbd>⌃T</kbd></td></tr>
+        <tr><td>Yorum yap / kaldır</td><td><kbd>⌘/</kbd></td><td>Exception’a kadar çalıştır</td><td><kbd>⌃J</kbd></td></tr>
+        <tr><td>Büyük / küçük harf</td><td><kbd>⇧⌘U</kbd> / <kbd>⌥⌘U</kbd></td><td>Debugger’ı durdur</td><td><kbd>⇧F9</kbd></td></tr>
+        <tr><td>Oracle belgeleri</td><td><kbd>F1</kbd></td><td>Breakpoint aç/kapat</td><td><kbd>⌃B</kbd></td></tr>
+        <tr><td>Sonraki / önceki pencere</td><td><kbd>⌃Tab</kbd> / <kbd>⌃⇧Tab</kbd></td><td>Editör fontu büyüt / küçült</td><td><kbd>⌘=</kbd> / <kbd>⌘-</kbd></td></tr>
+      </table>
+      <p>Sabit tuşlar: <kbd>⌃K</kbd> <kbd>0</kbd>…<kbd>9</kbd> yer imi koyar, <kbd>⌃Q</kbd> <kbd>0</kbd>…<kbd>9</kbd> yer imine gider, <kbd>Tab</kbd> / <kbd>⇧Tab</kbd> seçimin girintisini artırır / azaltır, <kbd>⌘</kbd>-tık fare altındaki nesneyi açar.</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="help">
+      <h2><span class="n">13</span>Sorun giderme ve destek</h2>
+      <h4><kbd>F8</kbd> SQL’imi çalıştıracağına müziği başlatıyor.</h4>
+      <p><kbd>fn</kbd>+<kbd>F8</kbd>’e basın ya da F1…F12’yi standart işlev tuşu yapın — bkz. <a href="#start">Mac’te F tuşları</a>. Tuş Yapılandırması’nda Çalıştır’a başka bir tuş da verebilirsiniz.</p>
+      <h4>Evden bağlanamıyorum.</h4>
+      <p>Önce VPN’e bağlanın. MYPLSQL hâlâ “no route to host” diyorsa <span class="path">Sistem Ayarları → Gizlilik ve Güvenlik → Yerel Ağ</span> bölümünde izin verin.</p>
+      <h4>Veritabanım Oracle 11g.</h4>
+      <p>App Store sürümü Oracle Database 12.1 ve sonrasını destekler.</p>
+      <h4>Ayarlarım ve geçmişim nerede?</h4>
+      <p>Yalnızca bu Mac’te, MYPLSQL’in kendi klasöründe. Kayıtlı parolalar macOS Anahtar Zinciri ile şifrelenir. MYPLSQL bize hiçbir şey göndermez — bkz. <a href="../privacy.html">Gizlilik Politikası</a>.</p>
+      <h4>Deneme süresi bitti.</h4>
+      <p><span class="path">MYPLSQL → MYPLSQL Satın Al / Lisans…</span> menüsünden <b>MYPLSQL Lifetime</b>’ı satın alın. Daha önce aldıysanız: <span class="path">MYPLSQL → Satın Alımları Geri Yükle</span>.</p>
+      <h4>Hata mesajları İngilizce.</h4>
+      <p>ORA- mesajları doğrudan Oracle veritabanından gelir ve değiştirilmeden gösterilir.</p>
+
+      <h3>Yardım almak</h3>
+      <p>Bu kılavuz web’de <a href="https://mimolyazilim.github.io/myplsql/guide/tr.html">mimolyazilim.github.io/myplsql/guide</a> adresinde ve MYPLSQL’in yeni sürümlerinde <span class="path">Yardım → MYPLSQL Kullanım Kılavuzu</span> menüsünden açılır.</p>
+      <p>Sorular, sorunlar ya da öneriler için <a href="mailto:bilgi@mimol.com.tr?subject=MYPLSQL%20destek">bilgi@mimol.com.tr</a> adresine yazın ya da <a href="https://github.com/mimolyazilim/myplsql/issues/new">GitHub’da bir destek talebi açın</a>. Lütfen macOS sürümünüzü, MYPLSQL sürümünü (<span class="path">MYPLSQL → MYPLSQL Hakkında</span>) ve Oracle Database sürümünüzü yazın — parola asla paylaşmayın.</p>
+      <p class="back"><a href="#toc">↑ İçindekiler</a></p>
+    </section>
+  </main>
+
+  <footer class="web-only">
+    <p><a href="../">Ana sayfa &amp; Destek</a> · <a href="en.html">English guide</a> · <a href="../privacy.html">Gizlilik Politikası</a> · © 2026 Mimol Yazılım Sistemleri Ticaret Ltd. Şti.</p>
+    <p>Oracle ve Java, Oracle ve/veya bağlı şirketlerinin tescilli ticari markalarıdır. MYPLSQL bağımsız bir üründür; Oracle ile bağlantılı değildir, Oracle tarafından onaylanmamış veya desteklenmemiştir. Mac ve Mac App Store, Apple Inc.’in ticari markalarıdır.</p>
+  </footer>
+</div>
+</body>
+</html>

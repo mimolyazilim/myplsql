@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYPLSQL User Guide</title>
+<meta name="description" content="MYPLSQL user guide: connecting to Oracle, SQL Window, Program Window, Object Browser, the PL/SQL debugger step by step, table editor, preferences and keyboard shortcuts.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="alternate" hreflang="tr" href="tr.html">
+</head>
+<body class="guide">
+
+<div class="cover">
+  <div class="band">
+    <div class="logo">MY</div>
+    <h1>MYPLSQL<br>User Guide</h1>
+    <div class="sub">Oracle SQL &amp; PL/SQL IDE for Mac</div>
+    <div class="what">Connecting to Oracle · SQL Window · Program Window · Object Browser · PL/SQL Debugger step by step · Table editor · Preferences · Keyboard shortcuts</div>
+  </div>
+  <div class="bottom">
+    <div><b>Mimol Yazılım</b><br>mimolyazilim.github.io/myplsql</div>
+    <div style="text-align:right">For MYPLSQL 1.1<br>December 2026</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="web-only">
+    <a class="brand" href="../"><div class="logo">MY</div><div><div class="name">MYPLSQL</div><div class="sub">Oracle SQL &amp; PL/SQL IDE for Mac</div></div></a>
+    <nav><a href="../">Home &amp; Support</a><a class="on" href="en.html">User Guide</a><a href="../privacy.html">Privacy Policy</a>
+      <span class="lang"><a href="tr.html" hreflang="tr">Türkçe</a></span></nav>
+  </header>
+
+  <main>
+    <section class="card hero web-only">
+      <h1>MYPLSQL User Guide</h1>
+      <p class="lead">Everything you need to work with Oracle SQL and PL/SQL in MYPLSQL — from the first log on to stepping through a package with the debugger.</p>
+      <div class="meta">For MYPLSQL 1.1 · December 2026</div>
+      <a class="btn" href="MYPLSQL-User-Guide.pdf">Download PDF</a>
+      <a class="btn ghost" href="tr.html">Türkçe kılavuz</a>
+    </section>
+
+    <nav class="card toc" id="toc">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#start"><span class="n">1</span>Getting started</a><span class="pg"></span><span class="subs">Requirements · Free trial and Lifetime · Function keys on a Mac</span></li>
+        <li><a href="#logon"><span class="n">2</span>Connecting to a database</a><span class="pg"></span><span class="subs">Log on · tnsnames.ora · Several connections · Transactions</span></li>
+        <li><a href="#window"><span class="n">3</span>The main window</a><span class="pg"></span><span class="subs">Toolbar · Object Browser · Windows · Status bar</span></li>
+        <li><a href="#sql"><span class="n">4</span>SQL Window</a><span class="pg"></span><span class="subs">Running SQL · Variables · Result grid · Editing data · Explain plan · History</span></li>
+        <li><a href="#editor"><span class="n">5</span>Writing code</a><span class="pg"></span><span class="subs">Code Assistant · Navigation · Beautifier</span></li>
+        <li><a href="#objects"><span class="n">6</span>Working with database objects</a><span class="pg"></span><span class="subs">Object menus · Describe · Find objects · Compile invalid objects</span></li>
+        <li><a href="#program"><span class="n">7</span>Program Window</a><span class="pg"></span><span class="subs">Spec &amp; body · Compiling · Errors · Files</span></li>
+        <li><a href="#debugger"><span class="n">8</span>Test Window and the PL/SQL Debugger</a><span class="pg"></span><span class="subs">Setup · Seven steps · Commands · Troubleshooting</span></li>
+        <li><a href="#tables"><span class="n">9</span>Table editor</a><span class="pg"></span></li>
+        <li><a href="#command"><span class="n">10</span>Command Window</a><span class="pg"></span></li>
+        <li><a href="#prefs"><span class="n">11</span>Preferences</a><span class="pg"></span></li>
+        <li><a href="#keys"><span class="n">12</span>Keyboard shortcuts</a><span class="pg"></span></li>
+        <li><a href="#help"><span class="n">13</span>Troubleshooting and support</a><span class="pg"></span></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="chapter" id="start">
+      <h2><span class="n">1</span>Getting started</h2>
+      <p>MYPLSQL is a desktop IDE for Oracle Database developers on the Mac. You browse schema objects, write and run SQL, edit and compile packages, procedures, functions, triggers, types and views, edit table data and step through PL/SQL code with a debugger — with the function keys Oracle developers are used to: <kbd>F8</kbd> execute, <kbd>F9</kbd> debug, <kbd>F10</kbd> commit.</p>
+
+      <h3>What you need</h3>
+      <ul>
+        <li>A Mac with Apple silicon or an Intel processor, macOS 12 Monterey or later.</li>
+        <li>Network access to <b>Oracle Database 12.1 or later</b> (12c, 18c, 19c, 21c, 23ai). MYPLSQL connects directly over the network — <b>no Oracle Client</b> needs to be installed.</li>
+        <li>An Oracle user account. The debugger needs two extra privileges (see <a href="#debugger">chapter 8</a>).</li>
+      </ul>
+
+      <h3>Installing</h3>
+      <p>Install MYPLSQL from the <a href="https://apps.apple.com/app/id6838522664">Mac App Store</a> and start it from Launchpad or the Applications folder. MYPLSQL opens with the Log on dialog (<a href="#logon">chapter 2</a>).</p>
+
+      <h3>Free trial and MYPLSQL Lifetime</h3>
+      <ul>
+        <li>The <b>free trial</b> lasts 30 days and includes every feature. Start it in <span class="path">MYPLSQL → Buy MYPLSQL / License…</span>; the App Store asks you to confirm it with your Apple Account (it costs nothing).</li>
+        <li>The status bar shows how many trial days are left. When the trial ends, only <b>logging on to databases</b> is locked; your files and settings are kept.</li>
+        <li><b>MYPLSQL Lifetime</b> is a one-time purchase — no subscription, no automatic charge.</li>
+        <li>On another Mac or after reinstalling, choose <span class="path">MYPLSQL → Restore Purchases</span> with the same Apple Account.</li>
+      </ul>
+
+      <h3>Conventions in this guide</h3>
+      <p>Keys are written with the Mac symbols: <kbd>⌘</kbd> Command, <kbd>⌥</kbd> Option, <kbd>⇧</kbd> Shift, <kbd>⌃</kbd> Control, <kbd>↩</kbd> Return, <kbd>Esc</kbd> Escape. <span class="path">Session → Log on…</span> means: open the <b>Session</b> menu and choose <b>Log on…</b>. Screens show the English interface; MYPLSQL is also available in Türkçe, Deutsch, Français, Español, Português, Italiano, Русский, 日本語 and 简体中文 (<span class="path">Preferences → General → Language</span>).</p>
+
+      <h3>Function keys on a Mac</h3>
+      <p>On most Macs <kbd>F1</kbd>…<kbd>F12</kbd> control brightness, volume and media: <kbd>F8</kbd> is Play/Pause and <kbd>F10</kbd> is Mute. To use them as function keys in MYPLSQL, either</p>
+      <ul>
+        <li>hold <kbd>fn</kbd> (🌐) while pressing <kbd>F8</kbd>, <kbd>F9</kbd>, <kbd>F10</kbd>…, or</li>
+        <li>turn on <span class="path">System Settings → Keyboard → Keyboard Shortcuts… → Function Keys → “Use F1, F2, etc. keys as standard function keys”</span>.</li>
+      </ul>
+      <p>MYPLSQL detects this setting and shows a hint with an <b>Open Keyboard Settings</b> button in <span class="path">Tools → Key Configuration…</span>. Every shortcut can also be changed there (<a href="#keys">chapter 12</a>).</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 2 -->
+    <section class="chapter" id="logon">
+      <h2><span class="n">2</span>Connecting to a database</h2>
+      <figure class="dlg"><img src="img/en/01-logon.jpg" alt="Oracle Logon dialog"><figcaption><b>Figure 2.1</b> The Log on dialog with recent connections on the right.</figcaption></figure>
+      <ol class="steps">
+        <li>Choose <span class="path">Session → Log on…</span> (<kbd>⇧⌘L</kbd>) or the <b>Log on</b> button on the toolbar. The dialog also opens when MYPLSQL starts.</li>
+        <li>Enter the <b>Username</b> and <b>Password</b> of your Oracle account.</li>
+        <li>In <b>Database</b> enter either an EZConnect string <code>host:port/service_name</code> — for example <code>dbserver.example.com:1521/ORCLPDB1</code> — or a TNS alias from your <code>tnsnames.ora</code>.</li>
+        <li><b>Connect as</b>: <i>Normal</i> for everyday work, <i>SYSDBA</i> or <i>SYSOPER</i> for administrative connections.</li>
+        <li>Optionally choose a <b>Color</b> for the connection, e.g. <i>Red (production)</i>. The color marks the window tabs and the connection badge, so you always see which database you are working on.</li>
+        <li>Leave <b>Save password</b> on to store the password encrypted in the macOS Keychain, then click <b>Connect</b>.</li>
+      </ol>
+      <p><b>Recent connections</b> are listed on the right: click one to fill in the form, double-click it to connect at once, click <b>×</b> to remove it. 🔑 marks connections with a saved password.</p>
+
+      <h3>Using tnsnames.ora</h3>
+      <p>Choose <span class="path">Preferences → Connection → TNS_ADMIN folder → Browse…</span> and select the folder that contains <code>tnsnames.ora</code>. The line under the form then shows the folder and the number of aliases, and the Database field suggests them as you type. (macOS lets the App Store version read only folders you choose this way.)</p>
+
+      <h3>When the connection fails</h3>
+      <table class="t wrap1">
+        <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+        <tr><td>No answer from the Oracle listener at <i>host:port</i></td><td>The network accepted the connection, but nothing came back — usually the VPN is not connected or a firewall blocks Oracle traffic. MYPLSQL gives up after 30 seconds.</td></tr>
+        <tr><td><i>host</i> cannot be reached from this Mac (no route to host)</td><td>Check the VPN. If other programs reach the server, allow MYPLSQL in <span class="path">System Settings → Privacy &amp; Security → Local Network</span>.</td></tr>
+        <tr><td>ORA-01017 invalid username/password</td><td>Check the user name, the password (it is case-sensitive) and the database.</td></tr>
+        <tr><td>ORA-12514 listener does not currently know of service</td><td>EZConnect needs the <b>service name</b> (not the SID) after the slash. Ask your DBA or use the TNS alias.</td></tr>
+        <tr><td>This database is Oracle 11g (or older)</td><td>The App Store version connects to Oracle Database 12.1 and later.</td></tr>
+      </table>
+
+      <h3>Several connections at once</h3>
+      <p>Log on again to open a second connection — to another schema or another database. Every window belongs to one connection. The <b>connection badge</b> at the right end of the toolbar shows the connection of the active window; click it to</p>
+      <ul>
+        <li>switch the window to another open connection,</li>
+        <li><b>Log on to a new connection…</b>,</li>
+        <li>see <b>Session info…</b> (user, schema, database, server version, driver and session mode), or <b>Log off</b> the connection.</li>
+      </ul>
+      <p>With more than one connection the Object Browser gets a connection selector, too.</p>
+      <figure><img src="img/en/11-connections.jpg" alt="Two connections, connection menu of a window"><figcaption><b>Figure 2.2</b> Two connections: the window on the red production connection and the badge menu.</figcaption></figure>
+
+      <h3>Sessions and transactions</h3>
+      <p>By default MYPLSQL works in <b>multi session</b> mode: every window has its own Oracle session. A long query in one window does not block the others, and each window has its own transaction. <span class="path">Preferences → Session mode</span> switches to a single shared session.</p>
+      <p>Changes are not committed automatically. While a window has an open transaction, the <b>Commit</b> (<kbd>F10</kbd>) and <b>Rollback</b> (<kbd>⇧F10</kbd>) buttons are highlighted. When you close such a window, log off or quit, MYPLSQL asks whether to commit or roll back.</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 3 -->
+    <section class="chapter" id="window">
+      <h2><span class="n">3</span>The main window</h2>
+      <figure><img src="img/en/02-sql-window.jpg" alt="MYPLSQL main window"><figcaption><b>Figure 3.1</b> Toolbar, Object Browser (left), a SQL Window with its result grid, and the status bar.</figcaption></figure>
+
+      <h3>Toolbar</h3>
+      <table class="t">
+        <thead><tr><th>Button</th><th>Function</th><th>Key</th></tr></thead>
+        <tr><td>New ▾</td><td>New SQL Window, Command Window, Test Window, Table…, or a Program Window for a package, procedure, function, trigger, type or view</td><td><kbd>⌘N</kbd> (SQL)</td></tr>
+        <tr><td>Open / Save</td><td>Open a file; save the active window to a file</td><td><kbd>⌘O</kbd> / <kbd>⌘S</kbd></td></tr>
+        <tr><td>Execute</td><td>Run the SQL Window (or compile the Program Window)</td><td><kbd>F8</kbd></td></tr>
+        <tr><td>Execute current statement</td><td>Run only the statement at the cursor</td><td><kbd>⌘↩</kbd></td></tr>
+        <tr><td>Break</td><td>Cancel the running statement</td><td><kbd>⇧Esc</kbd></td></tr>
+        <tr><td>Commit / Rollback</td><td>End the transaction of the window (highlighted while one is open)</td><td><kbd>F10</kbd> / <kbd>⇧F10</kbd></td></tr>
+        <tr><td>Explain plan</td><td>Execution plan of the statement at the cursor</td><td><kbd>F5</kbd></td></tr>
+        <tr><td>PL/SQL Beautifier</td><td>Format the code</td><td><kbd>⇧⌘B</kbd></td></tr>
+        <tr><td>Find database objects</td><td>Search the source code of the database</td><td><kbd>⇧⌘F</kbd></td></tr>
+        <tr><td>Compile invalid objects</td><td>List and recompile invalid objects</td><td></td></tr>
+        <tr><td>Recall statement</td><td>SQL history</td><td><kbd>⌘E</kbd></td></tr>
+        <tr><td>Log on</td><td>Open a (new) connection</td><td><kbd>⇧⌘L</kbd></td></tr>
+      </table>
+      <p>While the debugger runs, its buttons (Run, Step into, Step over, Step out, Stop) and a <b>Debugging</b> label appear in the middle of the toolbar.</p>
+
+      <h3>Object Browser</h3>
+      <ul>
+        <li>The list at the top selects whose objects you see: <b>My objects</b>, <b>All objects</b> or a specific user. The ↻ button refreshes the tree.</li>
+        <li><b>Find (name contains)…</b> filters all folders by name.</li>
+        <li>Folders: Recent objects, Functions, Procedures, Packages, Package bodies, Types, Type bodies, Triggers, Java sources, Tables, Views, Materialized views, Sequences, Synonyms, Indexes, Database links and Users. Expand a table to see its columns (<code>*</code> = NOT NULL) or a package to see its subprograms.</li>
+        <li><b>Double-click</b> runs the default action: a package opens its spec and body, a table or materialized view is queried, a sequence or synonym shows its DDL.</li>
+        <li><b>Right-click</b> shows all actions for the object (<a href="#objects">chapter 6</a>).</li>
+        <li><span class="path">Tools → Object Browser</span> (<kbd>⌥⌘B</kbd>) hides or shows the browser; drag its edge to resize it.</li>
+      </ul>
+
+      <h3>Windows</h3>
+      <p>Each tab is a window: SQL, Program, Test, Command, Table, Describe, Find Objects or Compile Invalid Objects. Click <b>+</b> or double-click the empty tab bar for a new SQL Window. <kbd>⌃Tab</kbd> / <kbd>⌃⇧Tab</kbd> switch windows, <kbd>⌘W</kbd> closes one. A <b>*</b> after the title means unsaved changes.</p>
+
+      <h3>Status bar</h3>
+      <p>From left to right: the connection of the active window, its transaction state, the last message (for example “18 rows selected in 0.012 seconds”), and the cursor position. During the free trial the remaining days are shown as well.</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 4 -->
+    <section class="chapter" id="sql">
+      <h2><span class="n">4</span>SQL Window</h2>
+      <p>The SQL Window is where you write and run SQL statements, scripts and anonymous PL/SQL blocks. Open one with <kbd>⌘N</kbd>, the <b>+</b> on the tab bar or <span class="path">File → New → SQL Window</span>.</p>
+
+      <h3>Running statements</h3>
+      <ul>
+        <li><kbd>F8</kbd> (<b>Execute</b>) runs the whole text — or only the selection, if you selected something.</li>
+        <li><kbd>⌘↩</kbd> runs only the statement under the cursor.</li>
+        <li>Separate statements with <code>;</code>. PL/SQL blocks and <code>create … package / procedure / trigger</code> statements end with a <code>/</code> on a line of its own.</li>
+        <li>Every query gets its own result tab. <b>Output</b> shows <code>DBMS_OUTPUT</code> (enabled automatically) and <b>Messages</b> lists the result of every statement. Click an error to jump to the statement; the error position is underlined in the editor.</li>
+        <li>A script stops at the first error (<span class="path">Preferences → Stop on error</span>). <kbd>⇧Esc</kbd> (<b>Break</b>) cancels a long-running statement.</li>
+        <li>SQL*Plus commands in scripts: <code>exec</code>, <code>prompt</code>, <code>desc</code>, <code>set define on|off</code>, <code>define</code> / <code>undefine</code>.</li>
+      </ul>
+
+      <h3>Substitution and bind variables</h3>
+      <p><code>&amp;name</code> is a <b>substitution variable</b>: MYPLSQL asks for its value and puts the text into the statement before running it. <code>&amp;&amp;name</code> keeps the value for the rest of the session. Turn substitution off with <code>set define off</code> or in Preferences.</p>
+      <p><code>:name</code> is a <b>bind variable</b>: MYPLSQL asks for its value and passes it to Oracle as a bind (empty = null). The last values are suggested the next time.</p>
+
+      <h3>The result grid</h3>
+      <ul>
+        <li>Rows are fetched page by page (<span class="path">Preferences → Records per page</span>, 100 by default). Scrolling down fetches the next page; <b>Fetch All Rows</b> gets the rest.</li>
+        <li>Click a column header to sort, drag its edge to resize it. Select cells with the mouse or <kbd>⇧</kbd>+arrow keys and copy them with <kbd>⌘C</kbd>.</li>
+        <li>The right-click menu offers <b>Copy with Header</b>, <b>Copy as IN list</b>, <b>Copy as INSERT statements</b>, <b>View Cell Value…</b> (for long text), <b>Single Record View</b> and <b>Export</b> to CSV, CSV for Excel (; separated), TSV, SQL INSERT statements, JSON or HTML.</li>
+      </ul>
+      <figure><img src="img/en/07-grid-menu.jpg" alt="Result grid context menu with Export"><figcaption><b>Figure 4.1</b> Right-click in the result grid: copy, single record view and export.</figcaption></figure>
+
+      <h3>Editing table data</h3>
+      <ol class="steps">
+        <li>Right-click a table or view → <b>Edit data</b>. MYPLSQL runs <code>select t.*, t.rowid from … t</code> and opens the grid unlocked. (For any other query that selects <code>rowid</code>, click the lock button on the grid toolbar.)</li>
+        <li>Double-click a cell — or just start typing — to change it. Changed rows are marked and changed cells highlighted. <b>+</b> inserts a record, <b>−</b> deletes the selected records, <b>Set Null</b> clears values.</li>
+        <li>Click <b>Post</b> (✓) to send the changes to the database (INSERT / UPDATE / DELETE by ROWID). <b>Discard Changes</b> forgets them.</li>
+        <li>Make the change permanent with <b>Commit</b> (<kbd>F10</kbd>) — or undo it with <b>Rollback</b> (<kbd>⇧F10</kbd>).</li>
+      </ol>
+      <figure><img src="img/en/06-edit-data.jpg" alt="Edit data grid with changed cells"><figcaption><b>Figure 4.2</b> Edit mode: two changed cells waiting to be posted.</figcaption></figure>
+
+      <h3>Explain plan</h3>
+      <p>Put the cursor in a statement and press <kbd>F5</kbd>. The <b>Explain Plan</b> tab shows the execution plan Oracle would use (from <code>DBMS_XPLAN</code>), including predicates.</p>
+      <figure><img src="img/en/05-explain.jpg" alt="Explain plan tab"><figcaption><b>Figure 4.3</b> Explain plan of a join.</figcaption></figure>
+
+      <h3>SQL history</h3>
+      <p>Every statement you run is kept in the history on this Mac. <kbd>⌘E</kbd> (<b>Recall statement</b>) opens it: filter, select a statement and click <b>Insert</b> (into the current window) or <b>New window</b>. <b>Clear history</b> empties it.</p>
+      <figure class="dlg"><img src="img/en/14-history.jpg" alt="SQL history dialog"><figcaption><b>Figure 4.4</b> SQL history.</figcaption></figure>
+
+      <h3>Files</h3>
+      <p><kbd>⌘S</kbd> saves the SQL Window as a <code>.sql</code> file, <kbd>⌘O</kbd> opens a file. Files that contain <code>create or replace package …</code> and similar statements open in a Program Window.</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 5 -->
+    <section class="chapter" id="editor">
+      <h2><span class="n">5</span>Writing code</h2>
+      <p>All code windows use the same editor with PL/SQL syntax highlighting, so the following works in SQL, Program, Test and Command windows alike.</p>
+
+      <h3>Code Assistant</h3>
+      <ul>
+        <li>Type a package name and a dot — <code>order_api.</code> — to get its procedures and functions with their parameters and return types.</li>
+        <li>After a table alias and a dot — <code>c.</code> — you get the columns of the table; elsewhere object names.</li>
+        <li><kbd>⌃Space</kbd> opens the list at any time; typing <code>(</code> after a subprogram shows its parameters.</li>
+        <li><span class="path">Preferences → Code assistant: identifier case</span> decides whether names are inserted in lowercase, UPPERCASE or as stored.</li>
+      </ul>
+      <figure><img src="img/en/04-code-assistant.jpg" alt="Code assistant with package methods"><figcaption><b>Figure 5.1</b> The Code Assistant lists the subprograms of a package with their signatures.</figcaption></figure>
+
+      <h3>Moving around in code</h3>
+      <ul>
+        <li><kbd>⌘</kbd>-click an object name to open it: a package opens its spec and body (at the subprogram you clicked, e.g. <code>order_api.add_line</code>), a view its definition, a table its data. Inside a package, ⌘-click jumps to private subprograms, too.</li>
+        <li>Hover over an object name to see what it is (<span class="path">Preferences → Show object info on hover</span>).</li>
+        <li><kbd>⌘G</kbd> goes to a line, <kbd>⇧⌘O</kbd> to a procedure or function of the window.</li>
+        <li>Bookmarks: <kbd>⌃K</kbd> then a digit <kbd>0</kbd>…<kbd>9</kbd> sets (or removes) a bookmark; <kbd>⌃Q</kbd> and the digit jumps to it.</li>
+        <li><kbd>F1</kbd> searches the Oracle documentation for the word at the cursor.</li>
+      </ul>
+
+      <h3>Editing commands</h3>
+      <table class="t keys">
+        <thead><tr><th>Command</th><th>Key</th></tr></thead>
+        <tr><td>Comment / uncomment lines</td><td><kbd>⌘/</kbd></td></tr>
+        <tr><td>Uppercase / lowercase selection</td><td><kbd>⇧⌘U</kbd> / <kbd>⌥⌘U</kbd></td></tr>
+        <tr><td>Indent / unindent selection</td><td><kbd>Tab</kbd> / <kbd>⇧Tab</kbd></td></tr>
+        <tr><td>Find, replace, find next / previous</td><td><kbd>⌘F</kbd>, <kbd>⌥⌘F</kbd>, <kbd>F3</kbd> / <kbd>⇧F3</kbd></td></tr>
+        <tr><td>Larger / smaller editor font</td><td><kbd>⌘=</kbd> / <kbd>⌘-</kbd></td></tr>
+        <tr><td>Undo / redo</td><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td></tr>
+      </table>
+
+      <h3>PL/SQL Beautifier</h3>
+      <p><kbd>⇧⌘B</kbd>, the magic wand on the toolbar or <b>PL/SQL Beautifier</b> in the right-click menu formats the selection — or the whole text when nothing is selected. A safety check makes sure only whitespace and letter case change: if the formatted code would differ in any other way, nothing is changed. <kbd>⌘Z</kbd> undoes it. Keyword case and maximum line length are set in <a href="#prefs">Preferences</a>.</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 6 -->
+    <section class="chapter" id="objects">
+      <h2><span class="n">6</span>Working with database objects</h2>
+      <p>Right-click an object in the Object Browser — or its name anywhere in the editor — to get the actions for that kind of object. Synonyms are followed to the object they point to.</p>
+      <figure><img src="img/en/03-object-menu.jpg" alt="Right-click menu of a package"><figcaption><b>Figure 6.1</b> The menu of a package. <b>Edit Spec &amp; Body</b> opens both parts in a Program Window.</figcaption></figure>
+      <table class="t wrap1">
+        <thead><tr><th>Object</th><th>Actions</th></tr></thead>
+        <tr><td>Table</td><td>Query data, Edit data, Count rows, Edit (table definition), View (DDL), Describe</td></tr>
+        <tr><td>View</td><td>Query data, Edit data, View, Edit, Describe, Compile</td></tr>
+        <tr><td>Package, type</td><td>View Spec &amp; Body, <b>Edit Spec &amp; Body</b>, Edit Spec, Edit Body, Test <i>subprogram</i>, Describe, Compile Spec, Compile Body, Add Debug Information</td></tr>
+        <tr><td>Procedure, function</td><td>View, Edit, Test, Describe, Compile, Add Debug Information</td></tr>
+        <tr><td>Trigger</td><td>View, Edit, Compile, Enable, Disable</td></tr>
+        <tr><td>Materialized view</td><td>Query data, View (DDL), Describe, Refresh (complete), Compile</td></tr>
+        <tr><td>Sequence</td><td>View (DDL), Describe, Select nextval</td></tr>
+        <tr><td>Database link</td><td>View (DDL), Describe, Test (select from dual)</td></tr>
+        <tr><td>Synonym, index</td><td>View (DDL)</td></tr>
+        <tr><td>User</td><td>Browse objects of <i>user</i></td></tr>
+        <tr><td>Every object</td><td>Copy Name, Copy Qualified Name, Show in Object Browser</td></tr>
+      </table>
+      <p>When you right-click <code>order_api.add_line</code> in the editor, <b>Edit Spec &amp; Body → add_line</b> opens the package at that subprogram, and <b>Test add_line</b> creates a test script for it.</p>
+
+      <h3>Describe</h3>
+      <p><b>Describe</b> (<kbd>⇧F4</kbd> on the name at the cursor) shows the columns of a table or view with type, nullability, default and comments, or the parameters of a subprogram.</p>
+      <figure><img src="img/en/17-describe.jpg" alt="Describe window of a table"><figcaption><b>Figure 6.2</b> Describe of the ORDERS table.</figcaption></figure>
+
+      <h3>Find database objects</h3>
+      <p><span class="path">Tools → Find Database Objects…</span> (<kbd>⇧⌘F</kbd>) searches the source code of packages, procedures, functions, triggers and types — for example for every call of a procedure. Options: case sensitive, object names only, owner and object types. Results are grouped by object; click a line to open the object exactly there.</p>
+      <figure><img src="img/en/13-find-objects.jpg" alt="Find database objects"><figcaption><b>Figure 6.3</b> Every place that calls <code>set_status</code>.</figcaption></figure>
+
+      <h3>Compile invalid objects</h3>
+      <p><span class="path">Tools → Compile Invalid Objects…</span> lists the invalid objects of a schema. <b>Compile all</b> recompiles them and shows the result for each one; double-click an object to open it.</p>
+      <figure><img src="img/en/18-compile-invalid.jpg" alt="Compile invalid objects"><figcaption><b>Figure 6.4</b> One invalid procedure, ready to be recompiled.</figcaption></figure>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 7 -->
+    <section class="chapter" id="program">
+      <h2><span class="n">7</span>Program Window</h2>
+      <p>The Program Window edits stored PL/SQL: packages and types (spec and body), procedures, functions, triggers, views and Java sources. It opens with <b>Edit Spec &amp; Body</b>, <b>Edit</b>, a double-click in the Object Browser or <kbd>⌘</kbd>-click in the editor. <span class="path">File → New → Program Window: Package</span> (or Procedure, Function…) asks for a name and starts from a template.</p>
+      <ul>
+        <li><b>Toolbar</b>: Compile, Refresh (reload the source from the database), <b>Editable / Read only</b> switch, code tree on/off, and the object with its status <b>VALID</b> or <b>INVALID</b>.</li>
+        <li><b>Code tree</b> (left): the procedures and functions of the source; type in <i>Filter…</i> and click one to jump to it.</li>
+        <li><b>Spec / Body</b> tabs switch between the two parts of a package or type.</li>
+      </ul>
+
+      <h3>Compiling</h3>
+      <p>Press <kbd>F8</kbd> (or <b>Compile</b>). MYPLSQL compiles the parts of the window and lists the compilation errors under the editor. Click an error to jump to its line; the lines are also marked in the editor. When compilation succeeds, the status changes to <b>VALID</b>.</p>
+      <figure><img src="img/en/08-compile-error.jpg" alt="Program window with compilation errors"><figcaption><b>Figure 7.1</b> A missing semicolon after <code>commit</code>: the errors point to line 11.</figcaption></figure>
+      <div class="call tip"><b>Tip</b>View opens the source read-only. Click <b>Read only</b> on the window toolbar to make it editable. For a view, <b>Edit</b> generates <code>create or replace force view … as</code> together with the table and column comments; <kbd>F8</kbd> recreates it.</div>
+
+      <h3>Files</h3>
+      <p><kbd>⌘S</kbd> saves the source to a file (<code>.pck</code>, <code>.prc</code>, <code>.fnc</code>, <code>.trg</code>, <code>.typ</code>, <code>.vw</code>); <kbd>⌘O</kbd> opens such files again in a Program Window, ready to compile.</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 8 -->
+    <section class="chapter" id="debugger">
+      <h2><span class="n">8</span>Test Window and the PL/SQL Debugger</h2>
+      <p>The debugger runs PL/SQL code line by line: you stop at breakpoints, step into called subprograms and look at the values of parameters and variables. The code is started from a <b>Test Window</b> — an anonymous PL/SQL block with a table of variables. MYPLSQL uses Oracle’s own debugging interface (<code>DBMS_DEBUG</code>); the code runs in a separate Oracle session that MYPLSQL controls.</p>
+
+      <h3>Before you start (once)</h3>
+      <p><b>1. Privileges.</b> Your Oracle user needs these grants (ask your DBA):</p>
+<pre class="code">grant debug connect session to your_user;
+grant debug any procedure to your_user;
+-- or, per object:  grant debug on owner.package_name to your_user;</pre>
+      <p><b>2. Debug information.</b> The code you want to step through must be compiled with debug information. Right-click the package or procedure → <b>Add Debug Information</b>, or use <span class="path">Debug → Add Debug Information (compile debug)</span>. If you turn on <span class="path">Preferences → Compile with debug information</span>, every compilation from MYPLSQL includes it. When a breakpoint cannot be set because debug information is missing, MYPLSQL offers to compile the object with debug for you.</p>
+      <div class="call warn"><b>Use a development or test database</b>While the debugger is paused, the package is in use by the debugged session; somebody else who compiles it on a shared database has to wait. Stop the debugger (<kbd>⇧F9</kbd>) when you are done.</div>
+
+      <h3>Step 1 — Set a breakpoint</h3>
+      <p>Open the package with <b>Edit Spec &amp; Body</b> and switch to the <b>Body</b> tab. Click in the margin to the left of a line number: a red dot marks the breakpoint. <kbd>⌃B</kbd> sets or removes the breakpoint on the cursor line. Breakpoints are remembered after MYPLSQL restarts; <span class="path">Debug → Clear All Breakpoints</span> removes them all.</p>
+
+      <h3>Step 2 — Create a test script</h3>
+      <p>In the Object Browser expand the package, right-click the subprogram and choose <b>Test <i>name</i></b>. (In any editor, right-clicking a call such as <code>order_api.order_total</code> offers the same item.)</p>
+      <figure><img src="img/en/09a-breakpoint.jpg" alt="Breakpoint and Test menu"><figcaption><b>Figure 8.1</b> A breakpoint on line 52 (red dot) and the right-click menu of <code>ORDER_TOTAL</code> in the Object Browser.</figcaption></figure>
+      <p>MYPLSQL opens a Test Window with a block that calls the subprogram. Every parameter — and the return value of a function — becomes a bind variable like <code>:order_id_</code> and <code>:result</code>. You can also write your own block in <span class="path">File → New → Test Window</span>; <b>Scan variables</b> then adds a row for every <code>:name</code> in it.</p>
+
+      <h3>Step 3 — Enter the input values</h3>
+      <p>In the <b>Variables</b> tab enter a <b>Value</b> for every input parameter (empty = null). The <b>Type</b> column decides how the value is passed; <b>+ Variable</b> adds a row.</p>
+      <figure><img src="img/en/09b-test-window.jpg" alt="Test window with variables"><figcaption><b>Figure 8.2</b> The generated test script; <code>order_id_</code> = 1137 is the input, <code>result</code> will receive the return value.</figcaption></figure>
+
+      <h3>Step 4 — Start the debugger</h3>
+      <p>Press <kbd>F9</kbd> (<b>Start debugger</b> on the Test Window toolbar or <span class="path">Debug → Start Debugger</span>). MYPLSQL starts the block in a separate session and pauses on its <b>first line</b>. The debugger buttons and the <b>Debugging</b> label appear on the toolbar.</p>
+
+      <h3>Step 5 — Step through the code</h3>
+      <table class="t keys">
+        <thead><tr><th>Command</th><th>What it does</th><th>Key</th></tr></thead>
+        <tr><td>Run</td><td>Continue until the next breakpoint (or the end)</td><td><kbd>⌃R</kbd></td></tr>
+        <tr><td>Step Into</td><td>Execute one line; go <i>into</i> a called procedure or function</td><td><kbd>⌃N</kbd></td></tr>
+        <tr><td>Step Over</td><td>Execute one line; run calls without stopping inside them</td><td><kbd>⌃O</kbd></td></tr>
+        <tr><td>Step Out</td><td>Finish the current subprogram and stop in its caller</td><td><kbd>⌃T</kbd></td></tr>
+        <tr><td>Run to Exception</td><td>Continue until an exception is raised</td><td><kbd>⌃J</kbd></td></tr>
+        <tr><td>Stop Debugger</td><td>Abort the run</td><td><kbd>⇧F9</kbd></td></tr>
+        <tr><td>Toggle Breakpoint</td><td>Set / remove a breakpoint on the cursor line, also while debugging</td><td><kbd>⌃B</kbd></td></tr>
+      </table>
+      <p>The line that will run next is highlighted in yellow with an arrow in the margin. When execution enters another package, MYPLSQL opens it automatically at the right line.</p>
+      <figure><img src="img/en/09-debugger.jpg" alt="Debugger paused at a breakpoint"><figcaption><b>Figure 8.3</b> Paused at the breakpoint in <code>order_api.order_total</code> (line 52) after <kbd>⌃R</kbd>.</figcaption></figure>
+
+      <h3>Step 6 — Look at the values</h3>
+      <p>Switch to the Test Window tab while the debugger is paused:</p>
+      <ul>
+        <li><b>Locals</b> — parameters and local variables at the current position. The 👁 button adds one to the watches.</li>
+        <li><b>Watches</b> — expressions you want to follow, e.g. <code>total_ - discount_</code> or a record field <code>rec_.name</code>. Type them in the field and press <kbd>↩</kbd>; × removes one. Watches are kept for the next session.</li>
+        <li><b>Call Stack</b> — the chain of calls that led to the current line. Click a frame to show its source.</li>
+        <li>Hover over a variable in the editor to see its value.</li>
+      </ul>
+      <figure><img src="img/en/09c-debug-locals.jpg" alt="Locals tab while paused"><figcaption><b>Figure 8.4</b> Locals while paused: <code>order_id_</code> = 1137, <code>discount_</code> = 0.</figcaption></figure>
+
+      <h3>Step 7 — Finish</h3>
+      <p>Press <kbd>⌃R</kbd> until the block ends (or <kbd>⇧F9</kbd> to abort). The <b>Variables</b> tab then shows the out values — <code>result</code> in our example — with changed values highlighted, and <b>DBMS Output</b> shows the output of the run. Changes the code made to data are in the Test Window’s transaction: <b>Commit</b> (<kbd>F10</kbd>) or <b>Rollback</b> (<kbd>⇧F10</kbd>) them.</p>
+      <div class="call tip"><b>Run without the debugger</b><kbd>F8</kbd> (<b>Execute</b> on the Test Window toolbar) runs the test script normally — handy for calling a procedure with different values.</div>
+
+      <h3>Troubleshooting the debugger</h3>
+      <table class="t wrap1">
+        <thead><tr><th>Problem</th><th>Solution</th></tr></thead>
+        <tr><td>“Debugging needs the DEBUG CONNECT SESSION privilege”</td><td>Ask for the grants shown above.</td></tr>
+        <tr><td>The debugger does not stop at my breakpoint</td><td>Compile the object with debug information (Add Debug Information). Put the breakpoint on a line with a statement (not on a comment, <code>begin</code> or a declaration) and make sure the code path really reaches it.</td></tr>
+        <tr><td>Step Into does not go into a subprogram</td><td>That subprogram has no debug information, or it belongs to another owner without DEBUG privilege — it is then executed as one step.</td></tr>
+        <tr><td>“A debug session is already running”</td><td>Only one debug session at a time: stop the current one with <kbd>⇧F9</kbd>.</td></tr>
+        <tr><td>A variable shows no value</td><td>The debugger shows scalar values (numbers, strings, dates, booleans). For a record, watch its field (<code>rec_.field</code>) instead of the whole record.</td></tr>
+        <tr><td>MYPLSQL was closed during debugging</td><td>The debugged session waits at most 15 minutes, then continues without the debugger and releases the package.</td></tr>
+      </table>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 9 -->
+    <section class="chapter" id="tables">
+      <h2><span class="n">9</span>Table editor</h2>
+      <p>Right-click a table → <b>Edit (table definition)</b> to change it, or right-click the Tables folder → <b>New table…</b> (also <span class="path">File → New → Table…</span>) to create one.</p>
+      <figure><img src="img/en/10-table-editor.jpg" alt="Table editor"><figcaption><b>Figure 9.1</b> The Columns page of the table editor.</figcaption></figure>
+      <ul>
+        <li><b>General</b>: name, tablespace (new tables) and comment.</li>
+        <li><b>Columns</b>: name, type, nullable, default and comment. <b>+ Add column</b> adds one, × removes it. The default is an SQL expression, e.g. <code>sysdate</code> or <code>'N'</code>. Renaming a column generates <code>ALTER TABLE … RENAME COLUMN</code>.</li>
+        <li><b>Keys</b> (primary, unique and foreign keys), <b>Checks</b>, <b>Indexes</b> and <b>Privileges</b> (grants).</li>
+        <li><b>View SQL</b> (and the <b>SQL</b> page) shows exactly which <code>CREATE</code> / <code>ALTER</code> / <code>COMMENT</code> / <code>GRANT</code> statements will run. <b>Apply</b> (<kbd>F8</kbd>) runs them. Destructive changes such as dropping a column ask for confirmation first.</li>
+      </ul>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="command">
+      <h2><span class="n">10</span>Command Window</h2>
+      <p>The Command Window (<span class="path">File → New → Command Window</span>) works like SQL*Plus: type at the <code>SQL&gt;</code> prompt and the results appear as text.</p>
+      <figure><img src="img/en/12-command-window.jpg" alt="Command window"><figcaption><b>Figure 10.1</b> <code>desc</code> and a query in the Command Window.</figcaption></figure>
+      <ul>
+        <li>End statements with <code>;</code> — or a <code>/</code> on its own line for PL/SQL. <kbd>↩</kbd> runs a complete statement; <kbd>⇧↩</kbd> starts a new line.</li>
+        <li><kbd>↑</kbd> / <kbd>↓</kbd> bring back earlier commands.</li>
+        <li>Commands: <code>desc</code>, <code>exec</code>, <code>prompt</code>, <code>set define on|off</code>, <code>define</code>, <code>clear</code>.</li>
+      </ul>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="prefs">
+      <h2><span class="n">11</span>Preferences</h2>
+      <p>Open <span class="path">MYPLSQL → Preferences…</span> (<kbd>⌘,</kbd>).</p>
+      <figure class="dlg"><img src="img/en/15-preferences.jpg" alt="Preferences dialog"><figcaption><b>Figure 11.1</b> Preferences (the list continues below).</figcaption></figure>
+      <table class="t wrap1">
+        <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+        <tr><td>Language</td><td>Interface language; <i>Automatic</i> follows macOS. Applied after a restart.</td></tr>
+        <tr><td>TNS_ADMIN folder</td><td>Folder that contains <code>tnsnames.ora</code>.</td></tr>
+        <tr><td>Save passwords</td><td>Offer to save passwords (encrypted in the macOS Keychain).</td></tr>
+        <tr><td>Session mode</td><td>Multi session (each window its own session) or single session. Applies to new log ons.</td></tr>
+        <tr><td>Records per page</td><td>Rows fetched at a time in result grids.</td></tr>
+        <tr><td>Date / timestamp format</td><td>Oracle format used to show dates, e.g. <code>DD.MM.YYYY HH24:MI:SS</code> (applied at log on).</td></tr>
+        <tr><td>Substitution variables (&amp;)</td><td>Ask for <code>&amp;name</code> values.</td></tr>
+        <tr><td>Stop on error</td><td>Stop a script at the first error.</td></tr>
+        <tr><td>Compile with debug information</td><td>Needed to step through code with the debugger.</td></tr>
+        <tr><td>Beautifier: keyword case, max line length</td><td>How the PL/SQL Beautifier formats code.</td></tr>
+        <tr><td>Editor: font size, font family, tab size, word wrap, line numbers</td><td>Look of the editor.</td></tr>
+        <tr><td>Code assistant: identifier case</td><td>lowercase, UPPERCASE or as stored.</td></tr>
+        <tr><td>Show object info on hover</td><td>Tooltip with object details in the editor.</td></tr>
+        <tr><td>Theme</td><td>Light (classic) or Dark.</td></tr>
+        <tr><td>Shortcuts</td><td>Opens Key Configuration.</td></tr>
+      </table>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="keys">
+      <h2><span class="n">12</span>Keyboard shortcuts</h2>
+      <p><span class="path">Tools → Key Configuration…</span> lets you change every shortcut: click the key of a function and press the new combination. <kbd>Esc</kbd> removes the key; a combination that another function already uses is taken away from it. <b>Reset all to defaults</b> restores the list below. Menus and tooltips always show your keys; <span class="path">Help → Keyboard Shortcuts</span> lists them.</p>
+      <figure class="dlg"><img src="img/en/16-key-config.jpg" alt="Key configuration"><figcaption><b>Figure 12.1</b> Key Configuration.</figcaption></figure>
+      <table class="t keys">
+        <thead><tr><th>Function</th><th>Key</th><th>Function</th><th>Key</th></tr></thead>
+        <tr><td>New SQL Window</td><td><kbd>⌘N</kbd></td><td>Execute / compile</td><td><kbd>F8</kbd></td></tr>
+        <tr><td>Open / Save</td><td><kbd>⌘O</kbd> / <kbd>⌘S</kbd></td><td>Execute current statement</td><td><kbd>⌘↩</kbd></td></tr>
+        <tr><td>Save As</td><td><kbd>⇧⌘S</kbd></td><td>Break</td><td><kbd>⇧Esc</kbd></td></tr>
+        <tr><td>Close window / all</td><td><kbd>⌘W</kbd> / <kbd>⇧⌘W</kbd></td><td>Commit / Rollback</td><td><kbd>F10</kbd> / <kbd>⇧F10</kbd></td></tr>
+        <tr><td>Log on</td><td><kbd>⇧⌘L</kbd></td><td>Explain plan</td><td><kbd>F5</kbd></td></tr>
+        <tr><td>Recall statement</td><td><kbd>⌘E</kbd></td><td>Describe at cursor</td><td><kbd>⇧F4</kbd></td></tr>
+        <tr><td>Find / Replace</td><td><kbd>⌘F</kbd> / <kbd>⌥⌘F</kbd></td><td>Find database objects</td><td><kbd>⇧⌘F</kbd></td></tr>
+        <tr><td>Find next / previous</td><td><kbd>F3</kbd> / <kbd>⇧F3</kbd></td><td>Object Browser on/off</td><td><kbd>⌥⌘B</kbd></td></tr>
+        <tr><td>Go to line</td><td><kbd>⌘G</kbd></td><td>Preferences</td><td><kbd>⌘,</kbd></td></tr>
+        <tr><td>Go to procedure / function</td><td><kbd>⇧⌘O</kbd></td><td>Start debugger</td><td><kbd>F9</kbd></td></tr>
+        <tr><td>Code Assistant</td><td><kbd>⌃Space</kbd></td><td>Run</td><td><kbd>⌃R</kbd></td></tr>
+        <tr><td>PL/SQL Beautifier</td><td><kbd>⇧⌘B</kbd></td><td>Step into / over / out</td><td><kbd>⌃N</kbd> / <kbd>⌃O</kbd> / <kbd>⌃T</kbd></td></tr>
+        <tr><td>Comment / uncomment</td><td><kbd>⌘/</kbd></td><td>Run to exception</td><td><kbd>⌃J</kbd></td></tr>
+        <tr><td>Uppercase / lowercase</td><td><kbd>⇧⌘U</kbd> / <kbd>⌥⌘U</kbd></td><td>Stop debugger</td><td><kbd>⇧F9</kbd></td></tr>
+        <tr><td>Oracle documentation</td><td><kbd>F1</kbd></td><td>Toggle breakpoint</td><td><kbd>⌃B</kbd></td></tr>
+        <tr><td>Next / previous window</td><td><kbd>⌃Tab</kbd> / <kbd>⌃⇧Tab</kbd></td><td>Editor font larger / smaller</td><td><kbd>⌘=</kbd> / <kbd>⌘-</kbd></td></tr>
+      </table>
+      <p>Fixed keys: <kbd>⌃K</kbd> <kbd>0</kbd>…<kbd>9</kbd> sets a bookmark, <kbd>⌃Q</kbd> <kbd>0</kbd>…<kbd>9</kbd> goes to it, <kbd>Tab</kbd> / <kbd>⇧Tab</kbd> indent / unindent a selection, <kbd>⌘</kbd>-click opens the object under the mouse.</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="help">
+      <h2><span class="n">13</span>Troubleshooting and support</h2>
+      <h4><kbd>F8</kbd> starts music instead of running my SQL.</h4>
+      <p>Press <kbd>fn</kbd>+<kbd>F8</kbd>, or make F1…F12 standard function keys — see <a href="#start">Function keys on a Mac</a>. You can also give Execute another key in Key Configuration.</p>
+      <h4>I cannot connect from home.</h4>
+      <p>Connect the VPN first. If MYPLSQL still reports “no route to host”, allow it in <span class="path">System Settings → Privacy &amp; Security → Local Network</span>.</p>
+      <h4>My database is Oracle 11g.</h4>
+      <p>The App Store version supports Oracle Database 12.1 and later.</p>
+      <h4>Where are my settings and history?</h4>
+      <p>On this Mac only, in MYPLSQL’s own folder. Saved passwords are encrypted with the macOS Keychain. MYPLSQL sends nothing to us — see the <a href="../privacy.html">Privacy Policy</a>.</p>
+      <h4>The trial has ended.</h4>
+      <p>Buy <b>MYPLSQL Lifetime</b> in <span class="path">MYPLSQL → Buy MYPLSQL / License…</span>. Already bought it? <span class="path">MYPLSQL → Restore Purchases</span>.</p>
+      <h4>Error messages are in English.</h4>
+      <p>ORA- messages come from the Oracle database itself and are shown unchanged.</p>
+
+      <h3>Getting help</h3>
+      <p>This guide is available on the web at <a href="https://mimolyazilim.github.io/myplsql/guide/en.html">mimolyazilim.github.io/myplsql/guide</a> and, in newer versions of MYPLSQL, from <span class="path">Help → MYPLSQL User Guide</span>.</p>
+      <p>Questions, problems or ideas: write to <a href="mailto:bilgi@mimol.com.tr?subject=MYPLSQL%20support">bilgi@mimol.com.tr</a> or <a href="https://github.com/mimolyazilim/myplsql/issues/new">open a support request on GitHub</a>. Please include your macOS version, the MYPLSQL version (<span class="path">MYPLSQL → About MYPLSQL</span>) and your Oracle Database version — never post passwords.</p>
+      <p class="back"><a href="#toc">↑ Contents</a></p>
+    </section>
+  </main>
+
+  <footer class="web-only">
+    <p><a href="../">Home &amp; Support</a> · <a href="tr.html">Türkçe kılavuz</a> · <a href="../privacy.html">Privacy Policy</a> · © 2026 Mimol Yazılım Sistemleri Ticaret Ltd. Şti.</p>
+    <p>Oracle and Java are registered trademarks of Oracle and/or its affiliates. MYPLSQL is an independent product and is not affiliated with, endorsed or sponsored by Oracle. Mac and Mac App Store are trademarks of Apple Inc.</p>
+  </footer>
+</div>
+</body>
+</html>
