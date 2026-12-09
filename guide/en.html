@@ -50,7 +50,7 @@
         <li><a href="#editor"><span class="n">5</span>Writing code</a><span class="pg"></span><span class="subs">Code Assistant · Navigation · Beautifier</span></li>
         <li><a href="#objects"><span class="n">6</span>Working with database objects</a><span class="pg"></span><span class="subs">Object menus · Describe · Find objects · Compile invalid objects</span></li>
         <li><a href="#program"><span class="n">7</span>Program Window</a><span class="pg"></span><span class="subs">Spec &amp; body · Compiling · Errors · Files</span></li>
-        <li><a href="#debugger"><span class="n">8</span>Test Window and the PL/SQL Debugger</a><span class="pg"></span><span class="subs">Setup · Seven steps · Commands · Troubleshooting</span></li>
+        <li><a href="#debugger"><span class="n">8</span>Test Window and the PL/SQL Debugger</a><span class="pg"></span><span class="subs">Video · Setup · Seven steps · Commands · Troubleshooting</span></li>
         <li><a href="#tables"><span class="n">9</span>Table editor</a><span class="pg"></span></li>
         <li><a href="#command"><span class="n">10</span>Command Window</a><span class="pg"></span></li>
         <li><a href="#prefs"><span class="n">11</span>Preferences</a><span class="pg"></span></li>
@@ -167,7 +167,7 @@
         <li><b>Find (name contains)…</b> filters all folders by name.</li>
         <li>Folders: Recent objects, Functions, Procedures, Packages, Package bodies, Types, Type bodies, Triggers, Java sources, Tables, Views, Materialized views, Sequences, Synonyms, Indexes, Database links and Users. Expand a table to see its columns (<code>*</code> = NOT NULL) or a package to see its subprograms.</li>
         <li><b>Double-click</b> runs the default action: a package opens its spec and body, a table or materialized view is queried, a sequence or synonym shows its DDL.</li>
-        <li><b>Right-click</b> shows all actions for the object (<a href="#objects">chapter 6</a>).</li>
+        <li><b>Right-click</b> shows all actions for the object (<a href="#objects">chapter 6</a>). Drag an object into the editor to insert its name.</li>
         <li><span class="path">Tools → Object Browser</span> (<kbd>⌥⌘B</kbd>) hides or shows the browser; drag its edge to resize it.</li>
       </ul>
 
@@ -326,6 +326,14 @@
     <section class="chapter" id="debugger">
       <h2><span class="n">8</span>Test Window and the PL/SQL Debugger</h2>
       <p>The debugger runs PL/SQL code line by line: you stop at breakpoints, step into called subprograms and look at the values of parameters and variables. The code is started from a <b>Test Window</b> — an anonymous PL/SQL block with a table of variables. MYPLSQL uses Oracle’s own debugging interface (<code>DBMS_DEBUG</code>); the code runs in a separate Oracle session that MYPLSQL controls.</p>
+
+      <figure class="video web-only" id="debugger-video">
+        <video controls preload="metadata" playsinline poster="video/MYPLSQL-Debugger.jpg" width="1920" height="1080">
+          <source src="video/MYPLSQL-Debugger.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Video</b> (1:56) Step through <code>CHECKOUT_API.PLACE_ORDER</code>, step into <code>ORDER_API.ADD_LINE</code> in another package, then let <b>Run to Exception</b> stop where the error is raised.</figcaption>
+      </figure>
+      <div class="call tip print-only"><b>Video: the debugger step by step (1:56)</b>Stepping through a package procedure, into a call to another package, and Run to Exception: <a href="https://mimolyazilim.github.io/myplsql/guide/video/MYPLSQL-Debugger.mp4">mimolyazilim.github.io/myplsql/guide/video/MYPLSQL-Debugger.mp4</a></div>
 
       <h3>Before you start (once)</h3>
       <p><b>1. Privileges.</b> Your Oracle user needs these grants (ask your DBA):</p>

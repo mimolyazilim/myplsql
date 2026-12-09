@@ -34,6 +34,10 @@ figure.half img { width: 62%; }
 figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
 figcaption b { color: var(--text); }
 
+/* video in the debugger chapter (web only; the PDF shows a link instead) */
+figure.video video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; background: #1d2330;
+  box-shadow: 0 4px 18px rgba(20, 30, 60, .12); }
+
 /* UI names, keys, callouts, tables */
 .ui { font-weight: 650; white-space: nowrap; }
 .path { font-weight: 650; }

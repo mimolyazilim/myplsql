@@ -50,7 +50,7 @@
         <li><a href="#editor"><span class="n">5</span>Kod yazma</a><span class="pg"></span><span class="subs">Kod Asistanı · Kodda gezinme · Biçimlendirici</span></li>
         <li><a href="#objects"><span class="n">6</span>Veritabanı nesneleriyle çalışma</a><span class="pg"></span><span class="subs">Nesne menüleri · Describe · Nesne bulma · Geçersiz nesneleri derleme</span></li>
         <li><a href="#program"><span class="n">7</span>Program Penceresi</a><span class="pg"></span><span class="subs">Spec &amp; Body · Derleme · Hatalar · Dosyalar</span></li>
-        <li><a href="#debugger"><span class="n">8</span>Test Penceresi ve PL/SQL Debugger</a><span class="pg"></span><span class="subs">Hazırlık · Yedi adım · Komutlar · Sorun giderme</span></li>
+        <li><a href="#debugger"><span class="n">8</span>Test Penceresi ve PL/SQL Debugger</a><span class="pg"></span><span class="subs">Video · Hazırlık · Yedi adım · Komutlar · Sorun giderme</span></li>
         <li><a href="#tables"><span class="n">9</span>Tablo düzenleyici</a><span class="pg"></span></li>
         <li><a href="#command"><span class="n">10</span>Komut Penceresi</a><span class="pg"></span></li>
         <li><a href="#prefs"><span class="n">11</span>Tercihler</a><span class="pg"></span></li>
@@ -167,7 +167,7 @@
         <li><b>Bul (ad içerir)…</b> tüm klasörleri ada göre süzer.</li>
         <li>Klasörler: Son nesneler, Fonksiyonlar, Prosedürler, Paketler, Paket body’leri, Tipler, Tip body’leri, Trigger’lar, Java kaynakları, Tablolar, View’lar, Materialized view’lar, Sequence’ler, Synonym’ler, İndeksler, Database link’ler ve Kullanıcılar. Bir tabloyu açınca kolonları (<code>*</code> = NOT NULL), bir paketi açınca alt programları görünür.</li>
         <li><b>Çift tıklama</b> varsayılan işlemi yapar: paket spec ve body’siyle açılır, tablo veya materialized view sorgulanır, sequence ya da synonym’in DDL’i gösterilir.</li>
-        <li><b>Sağ tık</b> nesnenin tüm işlemlerini gösterir (<a href="#objects">bölüm 6</a>).</li>
+        <li><b>Sağ tık</b> nesnenin tüm işlemlerini gösterir (<a href="#objects">bölüm 6</a>). Bir nesneyi editöre sürüklerseniz adı yazılır.</li>
         <li><span class="path">Araçlar → Nesne Tarayıcısı</span> (<kbd>⌥⌘B</kbd>) tarayıcıyı gizler/gösterir; kenarını sürükleyerek genişliği ayarlanır.</li>
       </ul>
 
@@ -326,6 +326,14 @@
     <section class="chapter" id="debugger">
       <h2><span class="n">8</span>Test Penceresi ve PL/SQL Debugger</h2>
       <p>Debugger PL/SQL kodunu satır satır çalıştırır: breakpoint’lerde durur, çağrılan alt programların içine girer, parametre ve değişkenlerin değerlerine bakarsınız. Kod bir <b>Test Penceresinden</b> — değişken tablosu olan anonim bir PL/SQL bloğundan — başlatılır. MYPLSQL, Oracle’ın kendi debug arayüzünü (<code>DBMS_DEBUG</code>) kullanır; kod, MYPLSQL’in yönettiği ayrı bir Oracle oturumunda çalışır.</p>
+
+      <figure class="video web-only" id="debugger-video">
+        <video controls preload="metadata" playsinline poster="video/MYPLSQL-Debugger.jpg" width="1920" height="1080">
+          <source src="video/MYPLSQL-Debugger.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Video</b> (1:56, İngilizce) <code>CHECKOUT_API.PLACE_ORDER</code>’da adım adım ilerleme, başka bir paketteki <code>ORDER_API.ADD_LINE</code>’ın içine girme ve <b>Exception’a Kadar Çalıştır</b> ile hatanın oluştuğu satırda durma.</figcaption>
+      </figure>
+      <div class="call tip print-only"><b>Video: adım adım debugger (1:56, İngilizce)</b>Bir paket prosedüründe adım adım ilerleme, başka bir paketteki çağrının içine girme ve Exception’a Kadar Çalıştır: <a href="https://mimolyazilim.github.io/myplsql/guide/video/MYPLSQL-Debugger.mp4">mimolyazilim.github.io/myplsql/guide/video/MYPLSQL-Debugger.mp4</a></div>
 
       <h3>Başlamadan önce (bir kez)</h3>
       <p><b>1. Yetkiler.</b> Oracle kullanıcınızın şu yetkilere ihtiyacı vardır (DBA’nızdan isteyin):</p>
